@@ -34,3 +34,7 @@ spec:
         enabled: true
       dashboards:
         enabled: true
+    silences:
+      enabled: true
+      alertmanager:
+        address: http://vmalertmanager-stack.monitoring.svc.cluster.local:9093

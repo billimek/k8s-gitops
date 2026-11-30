@@ -27,3 +27,12 @@ spec:
       kind: Cluster
       expr: |-
         status.phase in ['Cluster in healthy state']
+  silences:
+    - matchers:
+        - name: alertname
+          value: Ceph(HealthWarning|MonDown|MonDownQuorumAtRisk|OSDDown|OSDDownHigh|OSDHostDown)
+          matchType: =~
+    - matchers:
+        - name: alertname
+          value: Kube(PodNotReady|DeploymentReplicasMismatch|StatefulSetReplicasMismatch|PdbNotEnoughHealthyPods|NodeNotReady|NodeUnreachable)|TargetDown|ServiceDown|ScrapePoolHasNoTargets|TooManyScrapeErrors|GatusEndpointDown
+          matchType: =~
