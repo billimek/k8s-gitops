@@ -50,7 +50,7 @@ else
   [[ "${SKIP:-}" == "true" ]] && suffix=" (cached, diff unchanged)"
 
   review_state="$(fj_get_all "/pulls/${PR}/reviews" \
-    | jq -r "${FJ_OUR_REVIEWS_JQ} | last | .state // \"\"" 2>/dev/null || echo "")"
+    | jq -r "${FJ_OUR_REVIEWS_JQ} | [.[] | select(env.SKIP == \"true\" or .commit_id == env.SHA)] | last | .state // \"\"" 2>/dev/null || echo "")"
 
   case "$review_state" in
     APPROVED)
