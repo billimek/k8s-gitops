@@ -25,9 +25,14 @@ spec:
       rules:
         - alert: CertManagerCertExpirySoon
           expr: |
-            avg by (exported_namespace, namespace, name) (
-            certmanager_certificate_expiration_timestamp_seconds - time())
-              < (21 * 24 * 3600)
+            (
+              max by (exported_namespace, namespace, name) (certmanager_certificate_expiration_timestamp_seconds)
+              - time()
+            )
+            < 0.25 * (
+              max by (exported_namespace, namespace, name) (certmanager_certificate_expiration_timestamp_seconds)
+              - max by (exported_namespace, namespace, name) (certmanager_certificate_not_before_timestamp_seconds)
+            )
           for: 15m
           labels:
             severity: warning
@@ -39,7 +44,7 @@ spec:
             runbook_url: https://gitlab.com/uneeq-oss/cert-manager-mixin/-/blob/master/RUNBOOK.md#certmanagercertexpirysoon
             summary:
               "The cert {{ $labels.name }} is {{ $value | humanizeDuration }}
-              from expiry, it should have renewed over a week ago."
+              from expiry with less than 25% of its lifetime left; renewal is overdue."
         - alert: CertManagerCertNotReady
           expr: |
             max by (name, exported_namespace, namespace, condition) (

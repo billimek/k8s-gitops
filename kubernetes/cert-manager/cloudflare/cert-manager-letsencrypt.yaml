@@ -55,4 +55,3 @@ spec:
   dnsNames:
   - eviljungle.com
   - '*.eviljungle.com'
-  - '*.t.eviljungle.com'

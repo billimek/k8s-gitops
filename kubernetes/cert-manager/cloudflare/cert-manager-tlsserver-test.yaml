@@ -1,0 +1,36 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/cert-manager.io/clusterissuer_v1.json
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-tlsserver
+spec:
+  acme:
+    email: jeff@billimek.com
+    server: https://acme-v02.api.letsencrypt.org/directory
+    profile: tlsserver
+    privateKeySecretRef:
+      name: letsencrypt-tlsserver
+    solvers:
+    - selector: {}
+      dns01:
+        cloudflare:
+          email: jeff@billimek.com
+          apiKeySecretRef:
+            name: cloudflare-api-key
+            key: api-key
+---
+# Canary for 45-day certificate renewal and expiry alerting; not served by any Gateway
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/cert-manager.io/certificate_v1.json
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: tlsserver-test
+  namespace: cert-manager
+spec:
+  secretName: tlsserver-test-tls
+  issuerRef:
+    name: letsencrypt-tlsserver
+    kind: ClusterIssuer
+  dnsNames:
+  - tlsserver-test.eviljungle.com

@@ -1,7 +1,7 @@
 ---
 # yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
 #
-# No "Setup Flate" step: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-24.04 bakes
+# No "Setup Flate" step: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04 bakes
 # in flate already on PATH. Bump the baked-in binary by rebuilding that image.
 name: Flate
 
@@ -50,7 +50,7 @@ jobs:
         env:
           FLATE_PATH: setup/flux/cluster
           GOMEMLIMIT: 2500MiB
-        run: flate test all --allow-missing-secrets
+        run: flate test all --allow-missing-kinds Secret,ConfigMap
 
   diff:
     if: ${{ needs.filter-changes.outputs.changed-files != '[]' }}
@@ -76,7 +76,7 @@ jobs:
           GOMEMLIMIT: 2500MiB
         run: |
           flate diff all \
-            --allow-missing-secrets \
+            --allow-missing-kinds Secret,ConfigMap \
             --skip-kinds ValidatingWebhookConfiguration \
             --skip-kinds MutatingWebhookConfiguration \
             -o diff > flate.diff 2> flate.err && rc=0 || rc=$?

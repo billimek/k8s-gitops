@@ -140,7 +140,7 @@ jobs:
         run: bash .forgejo/scripts/append-flate-evidence.sh
 
       - name: Setup Claude Code CLI
-        # Native installer avoids apt-installing nodejs/npm on the bare ubuntu-24.04 runner image.
+        # Native installer avoids apt-installing nodejs/npm on the bare runner image.
         if: ${{ steps.gate.outputs.gated == 'true' && steps.fingerprint.outputs.skip != 'true' }}
         run: |
           set -o pipefail

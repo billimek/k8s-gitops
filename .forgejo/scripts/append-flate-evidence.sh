@@ -21,7 +21,7 @@ set -euo pipefail
 
 rc=0
 flate diff all \
-  --allow-missing-secrets \
+  --allow-missing-kinds Secret,ConfigMap \
   --skip-kinds ValidatingWebhookConfiguration \
   --skip-kinds MutatingWebhookConfiguration \
   -o diff > flate.diff 2> flate.err || rc=$?
