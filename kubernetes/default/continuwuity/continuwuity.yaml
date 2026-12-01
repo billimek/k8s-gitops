@@ -41,7 +41,7 @@ spec:
           app:
             image:
               repository: ghcr.io/continuwuity/continuwuity
-              tag: v26.9.4-maxperf@sha256:b8d9739c84028382194f766edddc3c71a90e111f36d829ede02c9fbad3c576a2
+              tag: v26.11.0-maxperf@sha256:cfd1e271a4d3877f2fdcda9a4a6e7a536e02ac9a7bcc1a336c10b005a756fd5d
             env:
               TZ: "America/New_York"
               CONDUWUIT_SERVER_NAME: eviljungle.com
