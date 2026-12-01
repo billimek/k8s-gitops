@@ -51,6 +51,7 @@ spec:
               SONARR__AUTH__REQUIRED: DisabledForLocalAddresses
               SONARR__LOG__DBENABLED: "False"
               SONARR__LOG__LEVEL: info
+              SONARR__SERVER__ALLOWEDHOSTS: sonarr.eviljungle.com,shows.eviljungle.com,sonarr,sonarr.default,sonarr.default.svc,sonarr.default.svc.cluster.local
               SONARR__SERVER__PORT: &port 8989
               SONARR__UPDATE__BRANCH: develop
               TZ: America/New_York
@@ -65,6 +66,9 @@ spec:
                   httpGet:
                     path: /ping
                     port: *port
+                    httpHeaders:
+                      - name: Host
+                        value: localhost # pod IP is not an allowed host
                   initialDelaySeconds: 0
                   periodSeconds: 10
                   timeoutSeconds: 1

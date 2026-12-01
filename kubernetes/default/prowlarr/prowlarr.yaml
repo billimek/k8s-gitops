@@ -50,6 +50,7 @@ spec:
               PROWLARR__AUTH__REQUIRED: DisabledForLocalAddresses
               PROWLARR__LOG__DBENABLED: "False"
               PROWLARR__LOG__LEVEL: info
+              PROWLARR__SERVER__ALLOWEDHOSTS: prowlarr.eviljungle.com,prowlarr,prowlarr.default,prowlarr.default.svc,prowlarr.default.svc.cluster.local
               PROWLARR__SERVER__PORT: &port 9696
               PROWLARR__UPDATE__BRANCH: develop
               TZ: America/New_York
@@ -64,6 +65,9 @@ spec:
                   httpGet:
                     path: /ping
                     port: *port
+                    httpHeaders:
+                      - name: Host
+                        value: localhost # pod IP is not an allowed host
                   initialDelaySeconds: 0
                   periodSeconds: 10
                   timeoutSeconds: 1

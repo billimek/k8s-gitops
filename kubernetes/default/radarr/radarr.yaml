@@ -53,6 +53,7 @@ spec:
               RADARR__AUTH__REQUIRED: DisabledForLocalAddresses
               RADARR__LOG__DBENABLED: "False"
               RADARR__LOG__LEVEL: info
+              RADARR__SERVER__ALLOWEDHOSTS: radarr.eviljungle.com,movies.eviljungle.com,radarr,radarr.default,radarr.default.svc,radarr.default.svc.cluster.local
               RADARR__SERVER__PORT: &port 7878
               RADARR__UPDATE__BRANCH: develop
               TZ: America/New_York
@@ -67,6 +68,9 @@ spec:
                   httpGet:
                     path: /ping
                     port: *port
+                    httpHeaders:
+                      - name: Host
+                        value: localhost # pod IP is not an allowed host
                   initialDelaySeconds: 0
                   periodSeconds: 10
                   timeoutSeconds: 1
