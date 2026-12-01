@@ -87,7 +87,7 @@ spec:
                     cpu: 100m
                     memory: 256Mi
                   limits:
-                    memory: 4Gi
+                    memory: 6Gi
             restartPolicy: Never
           podspec-dind.yaml: |-
             # See podspec-default.yaml: keeps job-pod env small (upx/upx#18902).
