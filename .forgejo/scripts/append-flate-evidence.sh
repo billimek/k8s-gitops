@@ -52,4 +52,8 @@ flate diff all \
   fi
 } >> pr-context.md
 
+if [[ "$rc" -ne 0 ]]; then
+  tail -c 4000 flate.err >&2
+fi
+
 echo "flate render: rc=$rc diff_bytes=$(wc -c < flate.diff 2>/dev/null || echo 0)"

@@ -136,13 +136,19 @@ jobs:
         if: ${{ steps.gate.outputs.gated == 'true' && steps.fingerprint.outputs.skip != 'true' && steps.model_tier.outputs.depth != 'light' }}
         env:
           FLATE_PATH: setup/flux/cluster
+          GOMEMLIMIT: 2500MiB
         run: bash .forgejo/scripts/append-flate-evidence.sh
 
       - name: Setup Claude Code CLI
         # Native installer avoids apt-installing nodejs/npm on the bare ubuntu-24.04 runner image.
         if: ${{ steps.gate.outputs.gated == 'true' && steps.fingerprint.outputs.skip != 'true' }}
         run: |
-          curl -fsSL https://claude.ai/install.sh | bash
+          set -o pipefail
+          for attempt in 1 2 3 4 5; do
+            if curl -fsSL https://claude.ai/install.sh | bash; then break; fi
+            [ "$attempt" -lt 5 ] || exit 1
+            sleep $((attempt * 15))
+          done
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Generate review
@@ -519,7 +525,11 @@ jobs:
             --setting-sources user \
             --allowedTools "Read,Glob,Grep,Write,Bash(gh issue view:*),Bash(gh api:*),Bash(gh release view:*),Bash(gh release list:*),Bash(gh repo view:*),Bash(git log:*),Bash(git show:*),Bash(git tag:*),Bash(curl:*),WebFetch,WebSearch" \
             --disallowedTools "Task,Agent" \
-            < prompt.md > claude-exec.json
+            < prompt.md > claude-exec.json || {
+            rc=$?
+            jq '{subtype, is_error, num_turns, result}' claude-exec.json || tail -c 4000 claude-exec.json
+            exit "$rc"
+          }
 
       - name: Check escalation
         id: escalation
@@ -534,6 +544,7 @@ jobs:
         if: ${{ steps.escalation.outputs.escalate == 'true' }}
         env:
           FLATE_PATH: setup/flux/cluster
+          GOMEMLIMIT: 2500MiB
           GOMAXPROCS: "1"
           GODEBUG: "asyncpreemptoff=1"
         run: bash .forgejo/scripts/append-flate-evidence.sh
@@ -677,7 +688,11 @@ jobs:
             --setting-sources user \
             --allowedTools "Read,Glob,Grep,Write,Bash(gh issue view:*),Bash(gh api:*),Bash(gh release view:*),Bash(gh release list:*),Bash(gh repo view:*),Bash(git log:*),Bash(git show:*),Bash(git tag:*),Bash(curl:*),WebFetch,WebSearch" \
             --disallowedTools "Task,Agent" \
-            < prompt-escalated.md > claude-exec-escalated.json
+            < prompt-escalated.md > claude-exec-escalated.json || {
+            rc=$?
+            jq '{subtype, is_error, num_turns, result}' claude-exec-escalated.json || tail -c 4000 claude-exec-escalated.json
+            exit "$rc"
+          }
 
       - name: Prepare review body
         id: prepare

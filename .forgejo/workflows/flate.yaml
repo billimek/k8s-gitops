@@ -49,6 +49,7 @@ jobs:
       - name: Run Flate test
         env:
           FLATE_PATH: setup/flux/cluster
+          GOMEMLIMIT: 2500MiB
         run: flate test all --allow-missing-secrets
 
   diff:
@@ -69,27 +70,39 @@ jobs:
           persist-credentials: false
 
       - name: Run Flate diff
+        id: diff
         env:
           FLATE_PATH: setup/flux/cluster
+          GOMEMLIMIT: 2500MiB
         run: |
           flate diff all \
             --allow-missing-secrets \
             --skip-kinds ValidatingWebhookConfiguration \
             --skip-kinds MutatingWebhookConfiguration \
-            -o diff > flate.diff || true
+            -o diff > flate.diff 2> flate.err && rc=0 || rc=$?
+          cat flate.err >&2
           [ -s flate.diff ] || rm -f flate.diff
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
 
       - name: Build comment body
-        if: ${{ hashFiles('flate.diff') != '' }}
+        if: ${{ hashFiles('flate.diff') != '' || steps.diff.outputs.rc != '0' }}
         env:
+          DIFF_RC: ${{ steps.diff.outputs.rc }}
           RUN_URL: ${{ forgejo.server_url }}/${{ forgejo.repository }}/actions/runs/${{ forgejo.run_id }}
         run: |
           LIMIT=60000
           DIFF_LEN=$(wc -c < flate.diff)
           OVERHEAD=300
+          [ "$DIFF_RC" = 0 ] || OVERHEAD=4600
           BUDGET=$((LIMIT - OVERHEAD))
+          touch flate.diff
           {
             printf '<!-- flate-diff-comment -->\n'
+            if [ "$DIFF_RC" != 0 ]; then
+              printf '> [!WARNING]\n> flate diff failed (exit %s), so this diff may be incomplete.\n\n```\n' "$DIFF_RC"
+              tail -c 4000 flate.err
+              printf '\n```\n\n'
+            fi
             printf '```diff\n'
             if [ "$DIFF_LEN" -gt "$BUDGET" ]; then
               head -c "$BUDGET" flate.diff
@@ -127,6 +140,10 @@ jobs:
               "${API_BASE}/issues/${ISSUE_NUMBER}/comments" \
               --data-binary @<(jq -Rs '{body: .}' comment.md)
           fi
+
+      - name: Fail on flate diff error
+        if: ${{ steps.diff.outputs.rc != '0' }}
+        run: exit 1
 
   flate-success:
     needs:
