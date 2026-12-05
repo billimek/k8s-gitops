@@ -44,7 +44,7 @@ spec:
           app:
             image:
               repository: ghcr.io/athennamind/opnsense-exporter
-              tag: 0.0.22@sha256:401499b59154d320de6a48875caea06483139b9cfda8940380daf3a987d3d4d5
+              tag: 0.0.23@sha256:0f799a18fe3d673b7db8f415a4bbc473cf651578dc28856077c50d07524a41f0
             args:
               - --log.level=info
               - --log.format=json
