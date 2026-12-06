@@ -367,6 +367,13 @@ jobs:
             Releases. Check the repo root and docs/ directory.
           - **Wrapper changelogs**: For wrapper upgrades (charts, images, meta-packages), check
             changelogs for both the wrapper AND the underlying component separately.
+          - **Wrapper with no releases or tags**: If the wrapper repo has no releases or tags and
+            the image tag looks like a version number, the tag is the upstream version. Find the
+            upstream repo in the wrapper's Dockerfile or install script (for example a
+            `github.com/<org>/<repo>/archive/refs/tags/v${VERSION}` download URL) and read the
+            upstream release notes for that version.
+          - **Known wrappers** (image tag = upstream version, so go straight to the upstream repo):
+            - `ghcr.io/jippi/docker-ser2net` -> `cminyard/ser2net` (tags `vX.Y.Z`)
           - **Documentation sites**: Search for migration guides or "what's new" pages for
             deprecation notices not mentioned in changelogs.
           - **Commit history**: If no changelog exists, scan commit messages between the two
