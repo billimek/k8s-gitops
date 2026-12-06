@@ -685,6 +685,16 @@ data:
               "expr": "max(kei_db_assets_total{status=\"failed\"})",
               "legendFormat": "failed",
               "refId": "C"
+            },
+            {
+              "expr": "max(kei_db_assets_total{status=\"locally_modified\"})",
+              "legendFormat": "locally_modified",
+              "refId": "D"
+            },
+            {
+              "expr": "max(kei_db_assets_total{status=\"needs_you\"})",
+              "legendFormat": "needs_you",
+              "refId": "E"
             }
           ],
           "title": "Asset Count by Status",
@@ -733,7 +743,7 @@ data:
               "refId": "A"
             }
           ],
-          "title": "Downloaded Assets Size",
+          "title": "Saved Assets Size",
           "type": "stat"
         },
         {
@@ -779,6 +789,16 @@ data:
               "expr": "max(kei_db_assets_total{status=\"failed\"})",
               "legendFormat": "failed",
               "refId": "C"
+            },
+            {
+              "expr": "max(kei_db_assets_total{status=\"locally_modified\"})",
+              "legendFormat": "locally_modified",
+              "refId": "D"
+            },
+            {
+              "expr": "max(kei_db_assets_total{status=\"needs_you\"})",
+              "legendFormat": "needs_you",
+              "refId": "E"
             }
           ],
           "title": "Asset Counts Over Time",
@@ -818,7 +838,7 @@ data:
               "refId": "A"
             }
           ],
-          "title": "Downloaded Asset Size Over Time",
+          "title": "Saved Asset Size Over Time",
           "type": "timeseries"
         },
         {

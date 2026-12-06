@@ -54,3 +54,21 @@ spec:
           for: 0m
           labels:
             severity: warning
+
+        - alert: KeiNeedsAttention
+          annotations:
+            description: kei has {{ $value }} copies it will not touch (read-only files or files it adopted on its own). Run kei status and see "copies that need you" in the kei docs.
+            summary: kei has copies that need manual action.
+          expr: kei_db_assets_total{status="needs_you"} > 0
+          for: 6h
+          labels:
+            severity: warning
+
+        - alert: KeiCopiesOwedStuck
+          annotations:
+            description: kei has had {{ $value }} copies owed (not yet saved) for two days. The backup is not converging.
+            summary: kei backup is not completing.
+          expr: min_over_time(kei_db_assets_total{status="owed"}[2d]) > 0
+          for: 1h
+          labels:
+            severity: warning

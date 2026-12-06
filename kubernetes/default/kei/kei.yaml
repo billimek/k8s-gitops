@@ -57,14 +57,31 @@ spec:
             # KEI_EVENT: 2fa_required | sync_started | sync_complete | sync_failed | session_expired
             # KEI_MESSAGE: human-readable description
             # KEI_ICLOUD_USERNAME: iCloud account
+            NOTIFY_DIR="${KEI_DATA_DIR:-/config}/.notify"
+            mkdir -p "$NOTIFY_DIR"
             case "$KEI_EVENT" in
-              sync_complete|sync_started) exit 0 ;;
+              sync_started) exit 0 ;;
+              sync_complete)
+                # alert after 6 consecutive incomplete cycles, then once per 24
+                COUNT_FILE="$NOTIFY_DIR/incomplete_cycles"
+                if [ "$KEI_BACKUP" = "incomplete" ]; then
+                  COUNT=$(( $(cat "$COUNT_FILE" 2>/dev/null || echo 0) + 1 ))
+                  echo "$COUNT" > "$COUNT_FILE"
+                  if [ "$COUNT" -ge 6 ] && [ $(( (COUNT - 6) % 24 )) -eq 0 ]; then
+                    KEI_EVENT=backup_incomplete
+                    KEI_MESSAGE="backup incomplete for $COUNT cycles: $KEI_BACKUP_REASONS"
+                  else
+                    exit 0
+                  fi
+                else
+                  echo 0 > "$COUNT_FILE"
+                  exit 0
+                fi
+                ;;
             esac
 
             # Throttle: skip if same event+message was sent within 6 hours.
             # State persists on the config PVC so pod restarts don't re-spam.
-            NOTIFY_DIR="${KEI_DATA_DIR:-/config}/.notify"
-            mkdir -p "$NOTIFY_DIR"
             STATE_FILE="$NOTIFY_DIR/last_${KEI_EVENT}"
             NOW=$(date +%s)
             THROTTLE=21600
@@ -110,7 +127,7 @@ spec:
               - --config
               - /etc/kei/config.toml
             env:
-              TZ: America/New_York
+              TZ: EST5EDT,M3.2.0,M11.1.0
               KEI_DATA_DIR: /config
             probes:
               startup:
