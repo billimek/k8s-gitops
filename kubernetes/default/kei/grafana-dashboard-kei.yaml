@@ -386,18 +386,13 @@ data:
           "targets": [
             {
               "expr": "sum(rate(kei_sync_downloaded_total[5m]))",
-              "legendFormat": "downloaded",
+              "legendFormat": "saved",
               "refId": "A"
             },
             {
               "expr": "sum(rate(kei_sync_failed_total[5m]))",
               "legendFormat": "failed",
               "refId": "B"
-            },
-            {
-              "expr": "sum(rate(kei_sync_assets_seen_total[5m]))",
-              "legendFormat": "assets seen",
-              "refId": "C"
             }
           ],
           "title": "Asset Rate (5m)",
@@ -436,11 +431,6 @@ data:
               "expr": "sum(rate(kei_sync_bytes_downloaded_total[5m]))",
               "legendFormat": "network bytes",
               "refId": "A"
-            },
-            {
-              "expr": "sum(rate(kei_sync_disk_bytes_written_total[5m]))",
-              "legendFormat": "disk bytes written",
-              "refId": "B"
             }
           ],
           "title": "Throughput (5m avg)",
@@ -481,16 +471,6 @@ data:
               "refId": "A"
             },
             {
-              "expr": "sum(rate(kei_sync_state_write_failures_total[5m]))",
-              "legendFormat": "state write failures",
-              "refId": "B"
-            },
-            {
-              "expr": "sum(rate(kei_sync_enumeration_errors_total[5m]))",
-              "legendFormat": "enumeration errors",
-              "refId": "C"
-            },
-            {
               "expr": "sum(rate(kei_db_summary_read_failures_total[5m]))",
               "legendFormat": "DB summary read failures",
               "refId": "D"
@@ -506,94 +486,6 @@ data:
             "w": 24,
             "x": 0,
             "y": 14
-          },
-          "id": 102,
-          "title": "Skipped Files",
-          "type": "row"
-        },
-        {
-          "datasource": "Prometheus",
-          "fieldConfig": {
-            "defaults": {
-              "unit": "short"
-            },
-            "overrides": []
-          },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 0,
-            "y": 15
-          },
-          "id": 20,
-          "options": {
-            "legend": {
-              "calcs": [
-                "sum"
-              ],
-              "displayMode": "table",
-              "placement": "bottom"
-            },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
-          },
-          "targets": [
-            {
-              "expr": "sum by (reason)(rate(kei_sync_skipped_total[5m]))",
-              "legendFormat": "{{reason}}",
-              "refId": "A"
-            }
-          ],
-          "title": "Skip Rate by Reason",
-          "type": "timeseries"
-        },
-        {
-          "datasource": "Prometheus",
-          "fieldConfig": {
-            "defaults": {
-              "unit": "short"
-            },
-            "overrides": []
-          },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 12,
-            "y": 15
-          },
-          "id": 21,
-          "options": {
-            "legend": {
-              "calcs": [
-                "sum"
-              ],
-              "displayMode": "table",
-              "placement": "bottom"
-            },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
-          },
-          "targets": [
-            {
-              "expr": "sum by (reason)(increase(kei_sync_skipped_total[1h]))",
-              "legendFormat": "{{reason}}",
-              "refId": "A"
-            }
-          ],
-          "title": "Skipped per Hour by Reason",
-          "type": "timeseries"
-        },
-        {
-          "collapsed": false,
-          "gridPos": {
-            "h": 1,
-            "w": 24,
-            "x": 0,
-            "y": 23
           },
           "id": 103,
           "title": "Cycle Performance",
@@ -611,7 +503,7 @@ data:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 24
+            "y": 15
           },
           "id": 30,
           "options": {
@@ -651,7 +543,7 @@ data:
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 24
+            "y": 15
           },
           "id": 31,
           "options": {
@@ -683,7 +575,7 @@ data:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 32
+            "y": 23
           },
           "id": 104,
           "title": "Database State",
@@ -712,7 +604,7 @@ data:
               {
                 "matcher": {
                   "id": "byName",
-                  "options": "pending"
+                  "options": "owed"
                 },
                 "properties": [
                   {
@@ -763,7 +655,7 @@ data:
             "h": 4,
             "w": 12,
             "x": 0,
-            "y": 33
+            "y": 24
           },
           "id": 40,
           "options": {
@@ -780,13 +672,13 @@ data:
           },
           "targets": [
             {
-              "expr": "max(kei_db_assets_total{status=\"downloaded\"})",
-              "legendFormat": "downloaded",
+              "expr": "max(kei_db_assets_total{status=\"saved\"})",
+              "legendFormat": "saved",
               "refId": "A"
             },
             {
-              "expr": "max(kei_db_assets_total{status=\"pending\"})",
-              "legendFormat": "pending",
+              "expr": "max(kei_db_assets_total{status=\"owed\"})",
+              "legendFormat": "owed",
               "refId": "B"
             },
             {
@@ -821,7 +713,7 @@ data:
             "h": 4,
             "w": 12,
             "x": 12,
-            "y": 33
+            "y": 24
           },
           "id": 41,
           "options": {
@@ -837,7 +729,7 @@ data:
           },
           "targets": [
             {
-              "expr": "max(kei_db_assets_size_bytes{status=\"downloaded\"})",
+              "expr": "max(kei_db_assets_size_bytes{status=\"saved\"})",
               "refId": "A"
             }
           ],
@@ -856,7 +748,7 @@ data:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 37
+            "y": 28
           },
           "id": 43,
           "options": {
@@ -874,13 +766,13 @@ data:
           },
           "targets": [
             {
-              "expr": "max(kei_db_assets_total{status=\"downloaded\"})",
-              "legendFormat": "downloaded",
+              "expr": "max(kei_db_assets_total{status=\"saved\"})",
+              "legendFormat": "saved",
               "refId": "A"
             },
             {
-              "expr": "max(kei_db_assets_total{status=\"pending\"})",
-              "legendFormat": "pending",
+              "expr": "max(kei_db_assets_total{status=\"owed\"})",
+              "legendFormat": "owed",
               "refId": "B"
             },
             {
@@ -904,7 +796,7 @@ data:
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 37
+            "y": 28
           },
           "id": 44,
           "options": {
@@ -922,7 +814,7 @@ data:
           },
           "targets": [
             {
-              "expr": "max(kei_db_assets_size_bytes{status=\"downloaded\"})",
+              "expr": "max(kei_db_assets_size_bytes{status=\"saved\"})",
               "refId": "A"
             }
           ],
@@ -935,7 +827,7 @@ data:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 45
+            "y": 36
           },
           "id": 105,
           "title": "Full Enumeration",
@@ -953,7 +845,7 @@ data:
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 46
+            "y": 37
           },
           "id": 50,
           "options": {

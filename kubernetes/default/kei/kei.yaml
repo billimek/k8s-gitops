@@ -25,6 +25,7 @@ spec:
       config:
         data:
           config.toml: |
+            config_version = 2
             log_level = "debug"
 
             [download]
@@ -102,8 +103,7 @@ spec:
           app:
             image:
               repository: ghcr.io/rhoopr/kei
-              # pinned below 0.23.0: asset-only delta hydration stalls the PrimarySync checkpoint on 0.23.x and 0.24.0 (rhoopr/kei#719, #765; see .renovate/allowedVersions.json5)
-              tag: 0.22.12@sha256:339e58307ad7ae51fdef0fa2aae5681014d6b67d6c6cc3d5097415df943aaa6b
+              tag: 0.30.0@sha256:2efb9f7221bb7754b48f686c5ccc6554966f97e7436360de558f06fe73e59864
             args:
               - service
               - run
@@ -113,9 +113,6 @@ spec:
               TZ: America/New_York
               KEI_DATA_DIR: /config
             probes:
-              # kei 0.22.9+: /healthz returns 200 before the first sync cycle (only 503 for
-              # genuine staleness/failure once health is established), so httpGet is safe here
-              # and the pod becomes Ready quickly on a healthy boot.
               startup:
                 enabled: true
                 custom: true
@@ -125,14 +122,11 @@ spec:
                     port: 9090
                   periodSeconds: 10
                   failureThreshold: 30
-              # /healthz returns 503 when last_success_at > watch_interval*2 (2h) or
-              # consecutive_failures >= 5; restarts ~3min after that, auto-recovering stalls.
               liveness:
                 enabled: true
                 custom: true
                 spec:
-                  httpGet:
-                    path: /healthz
+                  tcpSocket:
                     port: 9090
                   initialDelaySeconds: 30
                   periodSeconds: 60
