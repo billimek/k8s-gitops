@@ -62,9 +62,9 @@ spec:
             case "$KEI_EVENT" in
               sync_started) exit 0 ;;
               sync_complete)
-                # alert after 6 consecutive incomplete cycles, then once per 24
+                # alert after 6 consecutive cycles with owed/failed/needs_you copies, then once per 24; indexing alone is ignored
                 COUNT_FILE="$NOTIFY_DIR/incomplete_cycles"
-                if [ "$KEI_BACKUP" = "incomplete" ]; then
+                if [ "$KEI_BACKUP" = "incomplete" ] && echo "$KEI_BACKUP_REASONS" | grep -Eq 'owed|failed|needs_you'; then
                   COUNT=$(( $(cat "$COUNT_FILE" 2>/dev/null || echo 0) + 1 ))
                   echo "$COUNT" > "$COUNT_FILE"
                   if [ "$COUNT" -ge 6 ] && [ $(( (COUNT - 6) % 24 )) -eq 0 ]; then
