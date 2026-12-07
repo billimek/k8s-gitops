@@ -119,6 +119,8 @@ spec:
         externalURL: "https://vmalertmanager.eviljungle.com"
         routePrefix: /
         replicaCount: 2
+        extraArgs:
+          cluster.reconnect-timeout: 2m
         affinity:
           podAntiAffinity:
             requiredDuringSchedulingIgnoredDuringExecution:
