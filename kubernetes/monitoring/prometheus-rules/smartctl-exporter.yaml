@@ -101,3 +101,12 @@ spec:
           annotations:
             summary: Smart error count increasing (instance {{ $labels.instance }})
             description: "device {{ $labels.device }} {{ $labels.attribute_name }} increased in the last 24h (instance {{ $labels.instance }})\n  VALUE = {{ $value }}\n  LABELS = {{ $labels }}"
+
+        - alert: SmartSsdWearout
+          expr: 'smartctl_device_attribute{attribute_id=~"173|177|202", attribute_value_type="value"} <= 10'
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: SSD near end of rated endurance (instance {{ $labels.instance }})
+            description: "device {{ $labels.device }} {{ $labels.attribute_name }} is at {{ $value }} of 100 (instance {{ $labels.instance }})"

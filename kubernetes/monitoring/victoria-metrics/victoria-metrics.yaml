@@ -118,6 +118,15 @@ spec:
       spec:
         externalURL: "https://vmalertmanager.eviljungle.com"
         routePrefix: /
+        replicaCount: 2
+        affinity:
+          podAntiAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+              - labelSelector:
+                  matchLabels:
+                    app.kubernetes.io/name: vmalertmanager
+                    app.kubernetes.io/instance: stack
+                topologyKey: kubernetes.io/hostname
         storage:
           volumeClaimTemplate:
             spec:
