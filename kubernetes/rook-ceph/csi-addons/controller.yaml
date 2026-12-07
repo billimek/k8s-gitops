@@ -17,7 +17,7 @@ data:
 kind: ConfigMap
 metadata:
   name: csi-addons-manager-config
-  namespace: csi-addons-system
+  namespace: rook-ceph
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -25,7 +25,7 @@ metadata:
   labels:
     app.kubernetes.io/name: csi-addons
   name: csi-addons-controller-manager
-  namespace: csi-addons-system
+  namespace: rook-ceph
 spec:
   replicas: 1
   selector:
