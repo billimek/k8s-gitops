@@ -39,6 +39,8 @@ spec:
         clusterName: rook-ceph
         fsGroupPolicy: File
         snapshotPolicy: volumeSnapshot
+        deployCsiAddons: true
+        enableFencing: true
         controllerPlugin:
           replicas: 2
           priorityClassName: system-cluster-critical
