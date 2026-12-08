@@ -44,7 +44,7 @@ spec:
           app:
             image:
               repository: ghcr.io/jippi/docker-ser2net
-              tag: 4.6.9@sha256:e435244a75bbec083ebe5f55ece5070dd56229b6849f53648e7a233649828e0f
+              tag: 4.6.10@sha256:c93beab368eb0bca3b1117aa5c7bbd0fc859dfdd9c9c679ad9154464757560f4
             env:
               TZ: America/New_York
             probes:
