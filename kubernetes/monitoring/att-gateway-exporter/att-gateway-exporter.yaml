@@ -111,7 +111,7 @@ spec:
           app:
             image:
               repository: docker.io/library/python
-              tag: 3.15-alpine@sha256:730e98cd3e2b865e159a374ae3297bb811cee716e94bb027865e53ea805b4614
+              tag: 3.15-alpine@sha256:5958ff510401d845cd39ae2c4a56503425026b4a9b344d86df5454918adbee79
             command: ["python3", "-B", "/config/exporter.py"]
             resources:
               requests:
