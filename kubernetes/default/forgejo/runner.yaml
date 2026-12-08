@@ -80,7 +80,7 @@ spec:
           podspec-default.yaml: |-
             containers:
               - name: main
-                image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:871eb84bffc4ceae79f46a97c1bc527643ced2fd47a4ceb31051dede97c942a2
+                image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:3599d29c03cc2e3e2eecba11534d7f173b70c102a7786ad8002ade8fb3b6eed7
                 imagePullPolicy: IfNotPresent
                 resources:
                   requests:
@@ -124,7 +124,7 @@ spec:
                   failureThreshold: 30
             containers:
               - name: main
-                image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:871eb84bffc4ceae79f46a97c1bc527643ced2fd47a4ceb31051dede97c942a2
+                image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:3599d29c03cc2e3e2eecba11534d7f173b70c102a7786ad8002ade8fb3b6eed7
                 imagePullPolicy: IfNotPresent
                 env:
                   - name: DOCKER_HOST
