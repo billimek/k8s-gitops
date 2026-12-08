@@ -19,3 +19,25 @@ spec:
             summary: "{{ $labels.hostname }} sent no syslog to VictoriaLogs for 2 hours"
           labels:
             severity: critical
+    - name: opnsense.rules
+      type: vlogs
+      interval: 5m
+      rules:
+        - alert: OPNsenseGatewayDownEvent
+          expr: '_time:10m {hostname="OPNsense.home",app_name="dpinger"} "ALERT:" "-> down" | extract "ALERT: <gateway> " | stats by (gateway) count() events | filter events:>0'
+          annotations:
+            summary: "Gateway {{ $labels.gateway }} was marked down"
+          labels:
+            severity: warning
+        - alert: OPNsenseLoginFailure
+          expr: '_time:10m {hostname="OPNsense.home",app_name=~"audit|sshd-session"} ("Failed password" or "Invalid user" or "authentication error" or "authentication failure") | stats count() events | filter events:>0'
+          annotations:
+            summary: "Failed login on OPNsense"
+          labels:
+            severity: warning
+        - alert: OPNsenseConfigChanged
+          expr: '_time:10m {hostname="OPNsense.home",app_name="audit"} "changed configuration" -"user (root)" -"/api/unbound/" | stats count() events | filter events:>0'
+          annotations:
+            summary: "OPNsense configuration was changed by a user session or API client"
+          labels:
+            severity: warning

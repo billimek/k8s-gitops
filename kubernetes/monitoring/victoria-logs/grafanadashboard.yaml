@@ -1,0 +1,271 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.bjw-s.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: opnsense-logs
+  namespace: monitoring
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana
+  folder: networking
+  json: |
+    {
+      "title": "OPNsense Logs",
+      "uid": "opnsense-logs",
+      "schemaVersion": 39,
+      "time": {
+        "from": "now-6h",
+        "to": "now"
+      },
+      "templating": {
+        "list": [
+          {
+            "name": "datasource",
+            "type": "datasource",
+            "query": "victoriametrics-logs-datasource"
+          }
+        ]
+      },
+      "panels": [
+        {
+          "id": 1,
+          "title": "Blocked packets by interface",
+          "type": "timeseries",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${datasource}"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 0,
+            "w": 24,
+            "h": 9
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "victoriametrics-logs-datasource",
+                "uid": "${datasource}"
+              },
+              "expr": "{hostname=\"OPNsense.home\",app_name=\"filterlog\"} \",match,block,\" | extract \",,,<rid>,<iface>,match,<action>,<dir>,\" | extract_regexp \",(tcp|udp),[0-9]+,(?P<src>[^,]+),(?P<dst>[^,]+),(?P<sport>[0-9]+),(?P<dport>[0-9]+),\" | stats by (iface) count() hits",
+              "queryType": "statsRange",
+              "legendFormat": "{{iface}}"
+            }
+          ],
+          "options": {},
+          "fieldConfig": {
+            "defaults": {
+              "custom": {
+                "drawStyle": "bars",
+                "fillOpacity": 80,
+                "stacking": {
+                  "mode": "normal"
+                }
+              }
+            },
+            "overrides": []
+          }
+        },
+        {
+          "id": 2,
+          "title": "Top blocked internal sources",
+          "type": "bargauge",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${datasource}"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 9,
+            "w": 12,
+            "h": 9
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "victoriametrics-logs-datasource",
+                "uid": "${datasource}"
+              },
+              "expr": "{hostname=\"OPNsense.home\",app_name=\"filterlog\"} \",match,block,\" | extract \",,,<rid>,<iface>,match,<action>,<dir>,\" | extract_regexp \",(tcp|udp),[0-9]+,(?P<src>[^,]+),(?P<dst>[^,]+),(?P<sport>[0-9]+),(?P<dport>[0-9]+),\" | filter iface:!=\"igb0\" src:* | stats by (src) count() hits | sort by (hits desc) | limit 10",
+              "queryType": "stats",
+              "legendFormat": "{{src}}"
+            }
+          ],
+          "options": {
+            "orientation": "horizontal",
+            "displayMode": "basic",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ]
+            }
+          }
+        },
+        {
+          "id": 3,
+          "title": "Top blocked internal destinations",
+          "type": "bargauge",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${datasource}"
+          },
+          "gridPos": {
+            "x": 12,
+            "y": 9,
+            "w": 12,
+            "h": 9
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "victoriametrics-logs-datasource",
+                "uid": "${datasource}"
+              },
+              "expr": "{hostname=\"OPNsense.home\",app_name=\"filterlog\"} \",match,block,\" | extract \",,,<rid>,<iface>,match,<action>,<dir>,\" | extract_regexp \",(tcp|udp),[0-9]+,(?P<src>[^,]+),(?P<dst>[^,]+),(?P<sport>[0-9]+),(?P<dport>[0-9]+),\" | filter iface:!=\"igb0\" dst:* | stats by (dst, dport) count() hits | sort by (hits desc) | limit 10",
+              "queryType": "stats",
+              "legendFormat": "{{dst}} {{dport}}"
+            }
+          ],
+          "options": {
+            "orientation": "horizontal",
+            "displayMode": "basic",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ]
+            }
+          }
+        },
+        {
+          "id": 4,
+          "title": "Top blocked WAN inbound ports",
+          "type": "bargauge",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${datasource}"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 18,
+            "w": 12,
+            "h": 9
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "victoriametrics-logs-datasource",
+                "uid": "${datasource}"
+              },
+              "expr": "{hostname=\"OPNsense.home\",app_name=\"filterlog\"} \",match,block,\" | extract \",,,<rid>,<iface>,match,<action>,<dir>,\" | extract_regexp \",(tcp|udp),[0-9]+,(?P<src>[^,]+),(?P<dst>[^,]+),(?P<sport>[0-9]+),(?P<dport>[0-9]+),\" | filter iface:=\"igb0\" dir:=\"in\" dport:* | stats by (dport) count() hits | sort by (hits desc) | limit 10",
+              "queryType": "stats",
+              "legendFormat": "{{dport}}"
+            }
+          ],
+          "options": {
+            "orientation": "horizontal",
+            "displayMode": "basic",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ]
+            }
+          }
+        },
+        {
+          "id": 5,
+          "title": "Top blocked WAN inbound sources",
+          "type": "bargauge",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${datasource}"
+          },
+          "gridPos": {
+            "x": 12,
+            "y": 18,
+            "w": 12,
+            "h": 9
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "victoriametrics-logs-datasource",
+                "uid": "${datasource}"
+              },
+              "expr": "{hostname=\"OPNsense.home\",app_name=\"filterlog\"} \",match,block,\" | extract \",,,<rid>,<iface>,match,<action>,<dir>,\" | extract_regexp \",(tcp|udp),[0-9]+,(?P<src>[^,]+),(?P<dst>[^,]+),(?P<sport>[0-9]+),(?P<dport>[0-9]+),\" | filter iface:=\"igb0\" dir:=\"in\" src:* | stats by (src) count() hits | sort by (hits desc) | limit 10",
+              "queryType": "stats",
+              "legendFormat": "{{src}}"
+            }
+          ],
+          "options": {
+            "orientation": "horizontal",
+            "displayMode": "basic",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ]
+            }
+          }
+        },
+        {
+          "id": 6,
+          "title": "Gateway events",
+          "type": "logs",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${datasource}"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 27,
+            "w": 12,
+            "h": 9
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "victoriametrics-logs-datasource",
+                "uid": "${datasource}"
+              },
+              "expr": "{hostname=\"OPNsense.home\",app_name=\"dpinger\"} \"Alarm:\"",
+              "queryType": "instant"
+            }
+          ],
+          "options": {}
+        },
+        {
+          "id": 7,
+          "title": "Logins and config changes",
+          "type": "logs",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${datasource}"
+          },
+          "gridPos": {
+            "x": 12,
+            "y": 27,
+            "w": 12,
+            "h": 9
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "victoriametrics-logs-datasource",
+                "uid": "${datasource}"
+              },
+              "expr": "{hostname=\"OPNsense.home\",app_name=~\"audit|sshd-session\"} (\"changed configuration\" or \"Accepted\" or \"Failed\" or \"Invalid user\" or \"authentication\")",
+              "queryType": "instant"
+            }
+          ],
+          "options": {}
+        }
+      ]
+    }
