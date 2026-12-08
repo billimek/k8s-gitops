@@ -16,3 +16,7 @@ spec:
       protocol: UDP
       port: 514
       targetPort: 5514
+    - name: syslog-tcp
+      protocol: TCP
+      port: 514
+      targetPort: 5514

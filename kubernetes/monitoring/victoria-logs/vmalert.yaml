@@ -1,0 +1,28 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/operator.victoriametrics.com/vmalert_v1beta1.json
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMAlert
+metadata:
+  name: vlogs
+  namespace: monitoring
+spec:
+  datasource:
+    url: http://victoria-logs-server.monitoring.svc.cluster.local:9428
+  notifiers:
+    - url: http://vmalertmanager-stack-0.vmalertmanager-stack.monitoring.svc.cluster.local:9093
+    - url: http://vmalertmanager-stack-1.vmalertmanager-stack.monitoring.svc.cluster.local:9093
+  remoteRead:
+    url: http://vmsingle-stack.monitoring.svc.cluster.local:8428
+  remoteWrite:
+    url: http://vmsingle-stack.monitoring.svc.cluster.local:8428
+  evaluationInterval: 5m
+  ruleNamespaceSelector: {}
+  ruleSelector:
+    matchLabels:
+      ruler: vlogs
+  resources:
+    requests:
+      cpu: 10m
+      memory: 64Mi
+    limits:
+      memory: 256Mi

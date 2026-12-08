@@ -35,6 +35,9 @@ spec:
       syslog.listenAddr.udp: ":5514"
       syslog.streamFields.udp: '["hostname","app_name"]'
       syslog.useLocalTimestamp.udp: "true"
+      syslog.listenAddr.tcp: ":5514"
+      syslog.streamFields.tcp: '["hostname","app_name"]'
+      syslog.useLocalTimestamp.tcp: "true"
     tolerations:
       - key: node-role.kubernetes.io/control-plane
         operator: Exists

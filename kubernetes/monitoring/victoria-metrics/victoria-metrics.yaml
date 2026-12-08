@@ -274,6 +274,12 @@ spec:
         extraArgs:
           external.url: "https://vmalert.eviljungle.com"
         evaluationInterval: 15s
+        ruleNamespaceSelector: {}
+        ruleSelector:
+          matchExpressions:
+            - key: ruler
+              operator: NotIn
+              values: ["vlogs"]
       route:
         enabled: true
         parentRefs:
