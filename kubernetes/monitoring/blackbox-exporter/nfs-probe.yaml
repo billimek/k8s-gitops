@@ -5,6 +5,7 @@ metadata:
   name: nfs
   namespace: monitoring
 spec:
+  jobName: nfs_probe
   module: tcp_connect
   prober:
     url: blackbox-exporter.monitoring.svc.cluster.local:9115
