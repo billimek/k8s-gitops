@@ -14,11 +14,17 @@ spec:
       interval: 5m
       rules:
         - alert: SyslogNotShipping
-          expr: '_time:7d {hostname=~".+"} -cef.version:* | stats by (hostname) count() if (_time:2h) recent | filter recent:=0'
+          expr: '_time:7d {hostname=~"OPNsense.home|nas"} -cef.version:* | stats by (hostname) count() if (_time:2h) recent | filter recent:=0'
           annotations:
             summary: "{{ $labels.hostname }} sent no syslog to VictoriaLogs for 2 hours"
           labels:
             severity: critical
+        - alert: SyslogNotShipping
+          expr: '_time:7d {hostname!~"OPNsense.home|nas|"} -cef.version:* | stats by (hostname) count() if (_time:24h) recent | filter recent:=0'
+          annotations:
+            summary: "{{ $labels.hostname }} sent no syslog to VictoriaLogs for 24 hours"
+          labels:
+            severity: warning
     - name: opnsense.rules
       type: vlogs
       interval: 5m
