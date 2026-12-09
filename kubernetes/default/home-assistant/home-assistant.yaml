@@ -125,7 +125,7 @@ spec:
           code-server:
             image:
               repository: ghcr.io/coder/code-server
-              tag: 4.146.0@sha256:fc708b18f6c613b5a9d00f1d1801e58376d3df9c5b5de77f5c02d67b711f99c9
+              tag: 4.149.1@sha256:1f1b0f56afa94fff5296af7e691b8590be72642c0723f9a9c4315c2906628baa
             args:
               - --auth
               - password
@@ -157,7 +157,7 @@ spec:
           git-ssh-setup:
             image:
               repository: ghcr.io/coder/code-server
-              tag: 4.146.0@sha256:fc708b18f6c613b5a9d00f1d1801e58376d3df9c5b5de77f5c02d67b711f99c9
+              tag: 4.149.1@sha256:1f1b0f56afa94fff5296af7e691b8590be72642c0723f9a9c4315c2906628baa
             command: ["/bin/sh", "-c"]
             args:
               - |
