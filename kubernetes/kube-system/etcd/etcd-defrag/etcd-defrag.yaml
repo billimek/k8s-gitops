@@ -41,7 +41,7 @@ spec:
           app:
             image:
               repository: ghcr.io/ahrtr/etcd-defrag
-              tag: v0.48.0@sha256:0aa0248ef4e261f25e787327051ea103c8608ddb6f4ec3b732f0fd55abf5cb1b
+              tag: v0.49.0@sha256:3f269e20c508a9f40b64a3ea561a9b64479830887ac231daa041700bcea6d310
             args:
               - --endpoints=https://127.0.0.1:2379
               - --cluster
