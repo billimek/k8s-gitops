@@ -28,7 +28,7 @@ spec:
           app:
             image:
               repository: ghcr.io/home-operations/tautulli
-              tag: 2.19.1@sha256:602dc59bbc24f3127e086c1b702860b02abb846e7669e2ed53157bc7572c5c9b
+              tag: 2.19.2@sha256:6056e5719cf8b1d07b85cacecbe4334c7849b79636721e35b2e42745672886e2
             env:
               TZ: America/New_York
               TAUTULLI__PORT: &port 8181
