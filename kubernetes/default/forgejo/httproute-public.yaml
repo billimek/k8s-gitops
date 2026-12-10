@@ -16,10 +16,19 @@ spec:
   hostnames:
     - git.eviljungle.com
   rules:
-    - matches:
+    - name: default
+      matches:
         - path:
             type: PathPrefix
             value: /
+      backendRefs:
+        - name: forgejo-http
+          port: 3000
+    - name: expensive
+      matches:
+        - path:
+            type: RegularExpression
+            value: ^/[^/]+/[^/]+/(src|blame|raw|commits?|compare|find|activity)(/.*)?$
       backendRefs:
         - name: forgejo-http
           port: 3000
