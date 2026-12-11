@@ -11,8 +11,8 @@ spec:
     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
     operation: copy
   ref:
-    tag: 0.11.4
-    digest: sha256:4f02996d787515ede8c36f35872df0142b73c764acbda3621541a2e37111e437
+    tag: 0.11.5
+    digest: sha256:e21de56a98a6f7b57b6e9dbefa15a4f6d035c53ae5c3e56a16c6a9db274c5a96
   url: oci://ghcr.io/home-operations/charts/kopiur
 ---
 # yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/helmrelease-helm-v2.json
