@@ -51,7 +51,7 @@ spec:
           app:
             image: &image
               repository: ghcr.io/silo-server/silo-server
-              tag: build-3452@sha256:4547eb6d68fc29afca1b2e71b7fb5c8a4ee71d2fedb25d6fa97dda80ab303c18
+              tag: build-3480@sha256:12bfd6e5a3f9029b7bff59bbda7cdbef8f608b4481d2d42a822de845c5d02f27
             command: &command
               - silo
             env: &env
