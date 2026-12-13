@@ -92,24 +92,7 @@ spec:
           WIKI: never
           MERGES: pubkey
         mailer:
-          ENABLED: true
-          PROTOCOL: smtp+starttls
-          SMTP_ADDR: smtp.mail.me.com
-          SMTP_PORT: 587
-          FROM: "Forgejo <jeff@eviljungle.com>"
-
-    deployment:
-      env:
-        - name: GITEA__mailer__USER
-          valueFrom:
-            secretKeyRef:
-              name: forgejo-admin
-              key: SMTP_USER
-        - name: GITEA__mailer__PASSWD
-          valueFrom:
-            secretKeyRef:
-              name: forgejo-admin
-              key: SMTP_PASSWD
+          ENABLED: false
 
     extraVolumes:
       - name: signing-key
