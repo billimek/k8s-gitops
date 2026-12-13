@@ -15,10 +15,9 @@ spec:
     - selector: {}
       dns01:
         cloudflare:
-          email: jeff@billimek.com
-          apiKeySecretRef:
+          apiTokenSecretRef:
             name: cloudflare-api-key
-            key: api-key
+            key: api-token
 ---
 # Canary for 45-day certificate renewal and expiry alerting; not served by any Gateway
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/cert-manager.io/certificate_v1.json

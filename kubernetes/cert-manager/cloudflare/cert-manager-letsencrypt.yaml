@@ -15,10 +15,9 @@ spec:
     - selector: {}
       dns01:
         cloudflare:
-          email: jeff@billimek.com
-          apiKeySecretRef:
+          apiTokenSecretRef:
             name: cloudflare-api-key
-            key: api-key
+            key: api-token
 ---
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/cert-manager.io/clusterissuer_v1.json
 apiVersion: cert-manager.io/v1
@@ -36,10 +35,9 @@ spec:
     - selector: {}
       dns01:
         cloudflare:
-          email: jeff@billimek.com
-          apiKeySecretRef:
+          apiTokenSecretRef:
             name: cloudflare-api-key
-            key: api-key
+            key: api-token
 ---
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/cert-manager.io/certificate_v1.json
 apiVersion: cert-manager.io/v1

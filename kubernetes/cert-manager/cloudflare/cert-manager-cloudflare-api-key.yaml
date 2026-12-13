@@ -12,6 +12,8 @@ spec:
     name: onepassword-connect
   target:
     name: cloudflare-api-key
-  dataFrom:
-    - extract:
+  data:
+    - secretKey: api-token
+      remoteRef:
         key: cloudflare
+        property: api-key

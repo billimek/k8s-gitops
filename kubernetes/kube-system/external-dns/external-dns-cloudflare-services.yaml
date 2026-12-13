@@ -38,18 +38,13 @@ spec:
       - --annotation-filter=dns.eviljungle.com/visibility=external
       - --cloudflare-proxied
 
-    # Cloudflare configuration (using Global API Key)
+    # Cloudflare configuration (using a zone-scoped API token)
     env:
-      - name: CF_API_KEY
+      - name: CF_API_TOKEN
         valueFrom:
           secretKeyRef:
             name: cloudflare-credentials
-            key: api-key
-      - name: CF_API_EMAIL
-        valueFrom:
-          secretKeyRef:
-            name: cloudflare-credentials
-            key: email
+            key: api-token
 
     # Resource limits
     resources:
