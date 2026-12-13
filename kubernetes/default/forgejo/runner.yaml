@@ -59,7 +59,6 @@ spec:
               labels:
                 - ubuntu-latest:k8s:///config/podspec-default.yaml
                 - ubuntu-slim:k8s:///config/podspec-default.yaml
-                - docker:k8s:///config/podspec-dind.yaml
             cache:
               enabled: true
               dir: /data/cache
@@ -88,66 +87,6 @@ spec:
                     memory: 256Mi
                   limits:
                     memory: 6Gi
-            restartPolicy: Never
-          podspec-dind.yaml: |-
-            # See podspec-default.yaml: keeps job-pod env small (upx/upx#18902).
-            enableServiceLinks: false
-            initContainers:
-              - name: dind
-                image: docker:29-dind@sha256:4dda1d83098d4c558ba4699e172b396c85b8c1f93e2f7bd8ad58ab266d902b34
-                # Required for DinD; scoped to the per-job pod, never the runner deployment.
-                securityContext:
-                  privileged: true
-                restartPolicy: Always
-                env:
-                  - name: DOCKER_TLS_CERTDIR
-                    value: /certs
-                resources:
-                  requests:
-                    cpu: 100m
-                    memory: 256Mi
-                  limits:
-                    memory: 4Gi
-                volumeMounts:
-                  - name: docker-storage
-                    mountPath: /var/lib/docker
-                  - name: docker-certs
-                    mountPath: /certs
-                startupProbe:
-                  exec:
-                    command:
-                      - sh
-                      - -c
-                      - docker --tlsverify --tlscacert=/certs/client/ca.pem --tlscert=/certs/client/cert.pem --tlskey=/certs/client/key.pem -H tcp://localhost:2376 info
-                  initialDelaySeconds: 5
-                  periodSeconds: 1
-                  failureThreshold: 30
-            containers:
-              - name: main
-                image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:d22c84341f2ddf80cfe2f8beceecc01edb9f16e4fda2d641c3810120063914db
-                imagePullPolicy: IfNotPresent
-                env:
-                  - name: DOCKER_HOST
-                    value: tcp://localhost:2376
-                  - name: DOCKER_TLS_VERIFY
-                    value: "1"
-                  - name: DOCKER_CERT_PATH
-                    value: /certs/client
-                resources:
-                  requests:
-                    cpu: 100m
-                    memory: 256Mi
-                  limits:
-                    memory: 2Gi
-                volumeMounts:
-                  - name: docker-certs
-                    mountPath: /certs
-                    readOnly: true
-            volumes:
-              - name: docker-storage
-                emptyDir: {}
-              - name: docker-certs
-                emptyDir: {}
             restartPolicy: Never
 
     controllers:
@@ -210,9 +149,6 @@ spec:
             readOnly: true
           - path: /config/podspec-default.yaml
             subPath: podspec-default.yaml
-            readOnly: true
-          - path: /config/podspec-dind.yaml
-            subPath: podspec-dind.yaml
             readOnly: true
       data:
         type: emptyDir
