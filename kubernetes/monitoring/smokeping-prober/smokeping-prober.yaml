@@ -25,10 +25,10 @@ spec:
                 protocol: icmp
                 size: 56
 
-              # Wired LAN host, AT&T gateway and first AT&T hops
+              # Wired LAN host, fiber ONU and first AT&T hops
               - hosts:
                   - nas.home
-                  - 192.168.1.254        # AT&T BGW320 LAN IP
+                  - 192.168.11.1         # XGS-PON ONU stick
                   - 162.226.216.1        # AT&T hop 1
                   - 107.212.168.24       # AT&T hop 2
                 interval: 1s

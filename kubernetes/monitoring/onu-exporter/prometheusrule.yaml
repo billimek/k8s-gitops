@@ -1,0 +1,92 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: onu-rules
+  namespace: monitoring
+spec:
+  groups:
+    - name: onu.rules
+      rules:
+        - alert: ONUNotOperational
+          annotations:
+            summary: Fiber ONU is not in the O5 operation state.
+            description: 'PLOAM state code is {{ $value }}.'
+          expr: |
+            onu_ploam_state < 50 or onu_ploam_state > 52
+          for: 5m
+          labels:
+            severity: critical
+
+        - alert: ONUMetricsUnavailable
+          annotations:
+            summary: Fiber ONU metrics cannot be read.
+            description: 'The ONU metrics endpoint has not been scraped successfully for 15 minutes.'
+          expr: |
+            max_over_time(up{job="onu-exporter"}[15m]) == 0
+            or
+            absent(up{job="onu-exporter"})
+          for: 5m
+          labels:
+            severity: warning
+
+        - alert: ONURxPowerOutOfRange
+          annotations:
+            summary: Fiber receive power is out of range.
+            description: 'Optical receive power is {{ $value }} dBm.'
+          expr: |
+            onu_rx_power_dbm < -27 or onu_rx_power_dbm > -9
+          for: 15m
+          labels:
+            severity: warning
+
+        - alert: ONURxPowerShifted
+          annotations:
+            summary: Fiber receive power has moved from its baseline.
+            description: 'Receive power differs from the 7 day average by {{ $value }} dB.'
+          expr: |
+            abs(avg_over_time(onu_rx_power_dbm[30m]) - avg_over_time(onu_rx_power_dbm[7d])) > 2
+          for: 30m
+          labels:
+            severity: warning
+
+        - alert: ONUTxPowerOutOfRange
+          annotations:
+            summary: Fiber transmit power is out of range.
+            description: 'Optical transmit power is {{ $value }} dBm.'
+          expr: |
+            onu_tx_power_dbm < 4 or onu_tx_power_dbm > 9
+          for: 15m
+          labels:
+            severity: warning
+
+        - alert: ONUTemperatureHigh
+          annotations:
+            summary: Fiber ONU is running hot.
+            description: '{{ $labels.__name__ }} is {{ $value }} C.'
+          expr: |
+            {__name__=~"onu_(optic|cpu0|cpu1)_temperature_celsius"} > 80
+          for: 15m
+          labels:
+            severity: warning
+
+        - alert: ONUTemperatureCritical
+          annotations:
+            summary: Fiber ONU is close to overheating.
+            description: '{{ $labels.__name__ }} is {{ $value }} C.'
+          expr: |
+            {__name__=~"onu_(optic|cpu0|cpu1)_temperature_celsius"} > 90
+          for: 5m
+          labels:
+            severity: critical
+
+        - alert: ONUVoltageOutOfRange
+          annotations:
+            summary: Fiber ONU supply voltage is out of range.
+            description: 'Module voltage is {{ $value }} V.'
+          expr: |
+            onu_module_voltage_volts < 3.13 or onu_module_voltage_volts > 3.47
+          for: 15m
+          labels:
+            severity: warning

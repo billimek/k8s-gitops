@@ -3,7 +3,7 @@
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
-  name: &app att-gateway-exporter
+  name: &app onu-exporter
   namespace: monitoring
   labels: &labels
     app.kubernetes.io/instance: *app
@@ -14,9 +14,12 @@ spec:
       <<: *labels
   endpoints:
     - port: metrics
-      interval: 2m
-      scrapeTimeout: 30s
-      path: /metrics
+      interval: 60s
+      scrapeTimeout: 15s
+      path: /probe
+      params:
+        module: ["onu"]
+        target: ["https://192.168.11.1/cgi-bin/luci/8311/metrics"]
       metricRelabelings:
         - action: labeldrop
           regex: (pod)

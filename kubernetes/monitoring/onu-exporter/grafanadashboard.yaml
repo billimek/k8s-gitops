@@ -1,0 +1,575 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.bjw-s.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: fiber-onu
+  namespace: monitoring
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana
+  folder: networking
+  json: |
+    {
+      "title": "Fiber ONU",
+      "uid": "fiber-onu",
+      "schemaVersion": 39,
+      "time": {
+        "from": "now-7d",
+        "to": "now"
+      },
+      "refresh": "1m",
+      "annotations": {
+        "list": []
+      },
+      "panels": [
+        {
+          "id": 1,
+          "title": "PLOAM state",
+          "type": "stat",
+          "gridPos": {
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 5
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "none",
+              "decimals": 0,
+              "mappings": [
+                {
+                  "type": "value",
+                  "options": {
+                    "0": {
+                      "text": "O0"
+                    },
+                    "10": {
+                      "text": "O1"
+                    },
+                    "11": {
+                      "text": "O1.1"
+                    },
+                    "12": {
+                      "text": "O1.2"
+                    },
+                    "20": {
+                      "text": "O2"
+                    },
+                    "23": {
+                      "text": "O2.3"
+                    },
+                    "30": {
+                      "text": "O3"
+                    },
+                    "40": {
+                      "text": "O4"
+                    },
+                    "50": {
+                      "text": "O5"
+                    },
+                    "51": {
+                      "text": "O5.1"
+                    },
+                    "52": {
+                      "text": "O5.2"
+                    },
+                    "60": {
+                      "text": "O6"
+                    },
+                    "70": {
+                      "text": "O7"
+                    },
+                    "71": {
+                      "text": "O7.1"
+                    },
+                    "72": {
+                      "text": "O7.2"
+                    },
+                    "81": {
+                      "text": "O8.1"
+                    },
+                    "82": {
+                      "text": "O8.2"
+                    },
+                    "90": {
+                      "text": "O9"
+                    }
+                  }
+                }
+              ],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "red",
+                    "value": null
+                  },
+                  {
+                    "color": "green",
+                    "value": 50
+                  },
+                  {
+                    "color": "red",
+                    "value": 53
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ]
+            },
+            "colorMode": "value",
+            "graphMode": "none"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "onu_ploam_state"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "title": "RX power",
+          "type": "stat",
+          "gridPos": {
+            "x": 6,
+            "y": 0,
+            "w": 6,
+            "h": 5
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "dBm",
+              "decimals": 1,
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "red",
+                    "value": null
+                  },
+                  {
+                    "color": "green",
+                    "value": -27
+                  },
+                  {
+                    "color": "red",
+                    "value": -9
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ]
+            },
+            "colorMode": "value",
+            "graphMode": "none"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "onu_rx_power_dbm"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "title": "TX power",
+          "type": "stat",
+          "gridPos": {
+            "x": 12,
+            "y": 0,
+            "w": 6,
+            "h": 5
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "dBm",
+              "decimals": 1,
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "red",
+                    "value": null
+                  },
+                  {
+                    "color": "green",
+                    "value": 4
+                  },
+                  {
+                    "color": "red",
+                    "value": 9
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ]
+            },
+            "colorMode": "value",
+            "graphMode": "none"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "onu_tx_power_dbm"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "title": "Optic temperature",
+          "type": "stat",
+          "gridPos": {
+            "x": 18,
+            "y": 0,
+            "w": 6,
+            "h": 5
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "celsius",
+              "decimals": 1,
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": null
+                  },
+                  {
+                    "color": "orange",
+                    "value": 80
+                  },
+                  {
+                    "color": "red",
+                    "value": 90
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ]
+            },
+            "colorMode": "value",
+            "graphMode": "none"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "onu_optic_temperature_celsius"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "title": "Optical power",
+          "type": "timeseries",
+          "gridPos": {
+            "x": 0,
+            "y": 5,
+            "w": 12,
+            "h": 8
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "dBm",
+              "custom": {
+                "showPoints": "auto"
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "onu_rx_power_dbm",
+              "legendFormat": "rx"
+            },
+            {
+              "refId": "B",
+              "expr": "onu_tx_power_dbm",
+              "legendFormat": "tx"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "title": "Temperature",
+          "type": "timeseries",
+          "gridPos": {
+            "x": 12,
+            "y": 5,
+            "w": 12,
+            "h": 8
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "celsius",
+              "custom": {
+                "showPoints": "auto"
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "onu_optic_temperature_celsius",
+              "legendFormat": "optic"
+            },
+            {
+              "refId": "B",
+              "expr": "onu_cpu0_temperature_celsius",
+              "legendFormat": "cpu0"
+            },
+            {
+              "refId": "C",
+              "expr": "onu_cpu1_temperature_celsius",
+              "legendFormat": "cpu1"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "title": "Laser bias current",
+          "type": "timeseries",
+          "gridPos": {
+            "x": 0,
+            "y": 13,
+            "w": 12,
+            "h": 8
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "mamp",
+              "custom": {
+                "showPoints": "auto"
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "onu_tx_bias_milliamps",
+              "legendFormat": "bias"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "title": "Module voltage",
+          "type": "timeseries",
+          "gridPos": {
+            "x": 12,
+            "y": 13,
+            "w": 12,
+            "h": 8
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "volt",
+              "custom": {
+                "showPoints": "auto"
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "onu_module_voltage_volts",
+              "legendFormat": "voltage"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "title": "Lowest latency per hop (1h floor)",
+          "description": "Lowest 5m average in the past hour.",
+          "type": "timeseries",
+          "gridPos": {
+            "x": 0,
+            "y": 21,
+            "w": 24,
+            "h": 8
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "s",
+              "custom": {
+                "showPoints": "auto"
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "min_over_time((sum by (host) (rate(smokeping_response_duration_seconds_sum{host=~\"10[.]0[.]7[.]1|nas[.]home|192[.]168[.]11[.]1|162[.]226[.]216[.]1|107[.]212[.]168[.]24|1[.]1[.]1[.]1|9[.]9[.]9[.]9\"}[5m])) / sum by (host) (rate(smokeping_response_duration_seconds_count{host=~\"10[.]0[.]7[.]1|nas[.]home|192[.]168[.]11[.]1|162[.]226[.]216[.]1|107[.]212[.]168[.]24|1[.]1[.]1[.]1|9[.]9[.]9[.]9\"}[5m])))[1h:1m])",
+              "legendFormat": "{{host}}"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "title": "Average latency per hop",
+          "description": "",
+          "type": "timeseries",
+          "gridPos": {
+            "x": 0,
+            "y": 29,
+            "w": 24,
+            "h": 8
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "s",
+              "custom": {
+                "showPoints": "auto"
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "sum by (host) (rate(smokeping_response_duration_seconds_sum{host=~\"10[.]0[.]7[.]1|nas[.]home|192[.]168[.]11[.]1|162[.]226[.]216[.]1|107[.]212[.]168[.]24|1[.]1[.]1[.]1|9[.]9[.]9[.]9\"}[5m])) / sum by (host) (rate(smokeping_response_duration_seconds_count{host=~\"10[.]0[.]7[.]1|nas[.]home|192[.]168[.]11[.]1|162[.]226[.]216[.]1|107[.]212[.]168[.]24|1[.]1[.]1[.]1|9[.]9[.]9[.]9\"}[5m]))",
+              "legendFormat": "{{host}}"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "title": "Replies slower than 102ms",
+          "description": "",
+          "type": "timeseries",
+          "gridPos": {
+            "x": 0,
+            "y": 37,
+            "w": 12,
+            "h": 8
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "percentunit",
+              "custom": {
+                "showPoints": "auto"
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "clamp_min(1 - sum by (host) (rate(smokeping_response_duration_seconds_bucket{le=\"0.1024\",host=~\"10[.]0[.]7[.]1|nas[.]home|192[.]168[.]11[.]1|162[.]226[.]216[.]1|107[.]212[.]168[.]24|1[.]1[.]1[.]1|9[.]9[.]9[.]9\"}[5m])) / sum by (host) (rate(smokeping_response_duration_seconds_count{host=~\"10[.]0[.]7[.]1|nas[.]home|192[.]168[.]11[.]1|162[.]226[.]216[.]1|107[.]212[.]168[.]24|1[.]1[.]1[.]1|9[.]9[.]9[.]9\"}[5m])), 0)",
+              "legendFormat": "{{host}}"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "title": "Packet loss",
+          "description": "",
+          "type": "timeseries",
+          "gridPos": {
+            "x": 12,
+            "y": 37,
+            "w": 12,
+            "h": 8
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "percentunit",
+              "custom": {
+                "showPoints": "auto"
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "clamp_min(1 - sum by (host) (rate(smokeping_response_duration_seconds_count{host=~\"10[.]0[.]7[.]1|nas[.]home|192[.]168[.]11[.]1|162[.]226[.]216[.]1|107[.]212[.]168[.]24|1[.]1[.]1[.]1|9[.]9[.]9[.]9\"}[5m])) / sum by (host) (rate(smokeping_requests_total{host=~\"10[.]0[.]7[.]1|nas[.]home|192[.]168[.]11[.]1|162[.]226[.]216[.]1|107[.]212[.]168[.]24|1[.]1[.]1[.]1|9[.]9[.]9[.]9\"}[5m])), 0)",
+              "legendFormat": "{{host}}"
+            }
+          ]
+        }
+      ]
+    }
