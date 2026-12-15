@@ -1,9 +1,3 @@
-# att-gateway-exporter
-
-Reads the AT&T BGW320 status pages (uptime, firmware, fiber levels). Its dashboard compares ping latency and loss per hop using smokeping-prober data.
-
-* [att-gateway-exporter/att-gateway-exporter.yaml](att-gateway-exporter/att-gateway-exporter.yaml)
-
 # grafana
 
 ![](https://i.imgur.com/hzBFkEE.png)
@@ -56,6 +50,12 @@ ISP speed test results collector
 VictoriaMetrics [k8s stack helm chart](https://github.com/VictoriaMetrics/helm-charts/tree/master/charts/victoria-metrics-k8s-stack) to take the place of kube-prometheus-stack helm chart & thanos for the same features/functionality but more stable and less resource intensive.
 
 * [victoria-metrics/victoria-metrics.yaml](victoria-metrics/victoria-metrics.yaml)
+
+# onu-exporter
+
+[json_exporter](https://github.com/prometheus-community/json_exporter) reading optics and PLOAM state from the XGS-PON SFP+ stick running [8311 firmware](https://github.com/djGrrr/8311-was-110-firmware-builder). Its dashboard also compares ping latency and loss per hop using smokeping-prober data.
+
+* [onu-exporter/onu-exporter.yaml](onu-exporter/onu-exporter.yaml)
 
 # opnsense-exporter
 

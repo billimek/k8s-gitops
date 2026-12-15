@@ -1,0 +1,103 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: onu-exporter
+  namespace: monitoring
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+    namespace: flux-system
+  interval: 1h
+  values:
+    configMaps:
+      config:
+        data:
+          config.yml: |
+            modules:
+              onu:
+                http_client_config:
+                  # the stick serves a self-signed certificate
+                  tls_config:
+                    insecure_skip_verify: true
+                metrics:
+                  - name: onu_ploam_state
+                    help: PLOAM state code, 50-52 is O5 operation
+                    path: "{.ploam_state}"
+                  - name: onu_rx_power_dbm
+                    help: Optical receive power
+                    path: "{.rx_power_dBm}"
+                  - name: onu_tx_power_dbm
+                    help: Optical transmit power
+                    path: "{.tx_power_dBm}"
+                  - name: onu_tx_bias_milliamps
+                    help: Laser bias current
+                    path: "{.tx_bias_mA}"
+                  - name: onu_optic_temperature_celsius
+                    help: Optical module temperature
+                    path: "{.optic_tempC}"
+                  - name: onu_cpu0_temperature_celsius
+                    help: CPU thermal zone 0 temperature
+                    path: "{.cpu1_tempC}"
+                  - name: onu_cpu1_temperature_celsius
+                    help: CPU thermal zone 1 temperature
+                    path: "{.cpu2_tempC}"
+                  - name: onu_module_voltage_volts
+                    help: Module supply voltage
+                    path: "{.module_voltage}"
+
+    defaultPodOptions:
+      securityContext:
+        runAsGroup: 65534
+        runAsNonRoot: true
+        runAsUser: 65534
+        seccompProfile:
+          type: RuntimeDefault
+
+    controllers:
+      onu-exporter:
+        containers:
+          app:
+            image:
+              repository: quay.io/prometheuscommunity/json-exporter
+              tag: v0.8.0@sha256:3aad20d41a0b31dfaaf7ab1a091440e92a82a61ef68b76750eac0ad50a983652
+            args:
+              - --config.file=/config/config.yml
+            resources:
+              requests:
+                cpu: 5m
+                memory: 16Mi
+              limits:
+                memory: 64Mi
+            probes:
+              liveness: &probes
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /metrics
+                    port: 7979
+                  periodSeconds: 60
+              readiness: *probes
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop: ["ALL"]
+              readOnlyRootFilesystem: true
+
+    persistence:
+      config:
+        type: configMap
+        identifier: config
+        globalMounts:
+          - path: /config
+            readOnly: true
+
+    service:
+      app:
+        controller: onu-exporter
+        ports:
+          metrics:
+            port: 7979
