@@ -1,19 +1,4 @@
 ---
-# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/source.toolkit.fluxcd.io/ocirepository_v1.json
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: OCIRepository
-metadata:
-  name: cnpg-barman-cloud
-  namespace: default
-spec:
-  interval: 1h
-  layerSelector:
-    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
-    operation: copy
-  ref:
-    tag: 0.9.0
-  url: oci://ghcr.io/cloudnative-pg/charts/plugin-barman-cloud
----
 # yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/helmrelease-helm-v2.json
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
@@ -21,9 +6,12 @@ metadata:
   name: barman-cloud
   namespace: default
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: cnpg-barman-cloud
+    spec:
+      url: oci://ghcr.io/cloudnative-pg/charts/plugin-barman-cloud
+      ref:
+        tag: 0.9.0
   interval: 1h
   values:
     certificate:

@@ -63,16 +63,16 @@ keywords=()
 # <app>.yaml), so path matching never fires. Grep the changed files themselves
 # (at PR head, already checked out) for the resource kind instead.
 #
-# Most apps consume the shared app-template chart (chartRef -> name:
-# app-template); a Renovate PR against one of those only bumps a container
+# Most apps consume the app-template chart (chart.spec.url ending in
+# helm/app-template); a Renovate PR against one of those only bumps a container
 # image tag in `values`, not the chart itself, so the chart's values schema
 # is unaffected -- skip those. Apps that ship their own chart (kopiur,
-# victoria-metrics-k8s-stack, ...) have a chartRef that does NOT point at
-# app-template, and a version/tag bump there IS a chart change.
+# victoria-metrics-k8s-stack, ...) use a different chart.spec.url, and a
+# version/tag bump there IS a chart change.
 helmrelease_file=""
 while IFS= read -r p; do
   [[ -z "$p" ]] && continue
-  if [[ -f "$p" ]] && grep -qE '^kind: ?HelmRelease' "$p" && ! grep -q 'name: app-template' "$p"; then
+  if [[ -f "$p" ]] && grep -qE '^kind: ?HelmRelease' "$p" && ! grep -q 'helm/app-template' "$p"; then
     helmrelease_file="$p"
     break
   fi

@@ -1,19 +1,4 @@
 ---
-# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/source.toolkit.fluxcd.io/ocirepository_v1.json
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: OCIRepository
-metadata:
-  name: prometheus-operator-crds
-  namespace: monitoring
-spec:
-  interval: 5m
-  layerSelector:
-    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
-    operation: copy
-  ref:
-    tag: 34.0.0
-  url: oci://ghcr.io/prometheus-community/charts/prometheus-operator-crds
----
 # yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/helmrelease-helm-v2.json
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
@@ -21,8 +6,11 @@ metadata:
   name: prometheus-operator-crds
   namespace: monitoring
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: prometheus-operator-crds
+    spec:
+      url: oci://ghcr.io/prometheus-community/charts/prometheus-operator-crds
+      ref:
+        tag: 34.0.0
   interval: 1h
   values:

@@ -6,9 +6,12 @@ metadata:
   name: renovate-operator
   namespace: default
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: renovate-operator
+    spec:
+      url: oci://ghcr.io/mogenius/helm-charts/renovate-operator
+      ref:
+        tag: 7.2.0
   interval: 1h
   values:
     policy:

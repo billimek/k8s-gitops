@@ -1,20 +1,4 @@
 ---
-# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/source.toolkit.fluxcd.io/ocirepository_v1.json
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: OCIRepository
-metadata:
-  name: kopiur
-  namespace: kube-system
-spec:
-  interval: 1h
-  layerSelector:
-    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
-    operation: copy
-  ref:
-    tag: 0.11.6
-    digest: sha256:1d32a4e79cb64912fe6e3694e7c5ecf9ed75df46370defab325c4180e360f1ee
-  url: oci://ghcr.io/home-operations/charts/kopiur
----
 # yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/helmrelease-helm-v2.json
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
@@ -22,9 +6,13 @@ metadata:
   name: kopiur
   namespace: kube-system
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: kopiur
+    spec:
+      url: oci://ghcr.io/home-operations/charts/kopiur
+      ref:
+        tag: 0.11.6
+        digest: sha256:1d32a4e79cb64912fe6e3694e7c5ecf9ed75df46370defab325c4180e360f1ee
   interval: 1h
   # The 8 CRDs ship in the chart's crds/ directory, which `helm upgrade` never
   # touches by default. CreateReplace makes Flux apply CRD schema changes on
