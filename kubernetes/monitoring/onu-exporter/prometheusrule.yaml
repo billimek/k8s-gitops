@@ -47,6 +47,8 @@ spec:
             description: 'Receive power differs from the 7 day average by {{ $value }} dB.'
           expr: |
             abs(avg_over_time(onu_rx_power_dbm[30m]) - avg_over_time(onu_rx_power_dbm[7d])) > 2
+            and
+            count_over_time(onu_rx_power_dbm[7d]) > 8000
           for: 30m
           labels:
             severity: warning
@@ -64,9 +66,9 @@ spec:
         - alert: ONUTemperatureHigh
           annotations:
             summary: Fiber ONU is running hot.
-            description: '{{ $labels.__name__ }} is {{ $value }} C.'
+            description: '{{ $labels.sensor }} temperature is {{ $value }} C.'
           expr: |
-            {__name__=~"onu_(optic|cpu0|cpu1)_temperature_celsius"} > 80
+            label_replace({__name__=~"onu_(optic|cpu0|cpu1)_temperature_celsius"}, "sensor", "$1", "__name__", "onu_(.*)_temperature_celsius") > 80 <= 90
           for: 15m
           labels:
             severity: warning
@@ -74,9 +76,9 @@ spec:
         - alert: ONUTemperatureCritical
           annotations:
             summary: Fiber ONU is close to overheating.
-            description: '{{ $labels.__name__ }} is {{ $value }} C.'
+            description: '{{ $labels.sensor }} temperature is {{ $value }} C.'
           expr: |
-            {__name__=~"onu_(optic|cpu0|cpu1)_temperature_celsius"} > 90
+            label_replace({__name__=~"onu_(optic|cpu0|cpu1)_temperature_celsius"}, "sensor", "$1", "__name__", "onu_(.*)_temperature_celsius") > 90
           for: 5m
           labels:
             severity: critical
