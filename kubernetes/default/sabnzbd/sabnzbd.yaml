@@ -44,6 +44,7 @@ spec:
             env:
               TZ: America/New_York
               SABNZBD__PORT: &port 8080
+              SABNZBD__VERIFY_XFF_HEADER: "1"
               SABNZBD__HOST_WHITELIST_ENTRIES: >-
                 sabnzbd, sabnzbd.default, sabnzbd.default.svc, sabnzbd.default.svc.cluster, sabnzbd.default.svc.cluster.local, sabnzbd.eviljungle.com
             envFrom:
