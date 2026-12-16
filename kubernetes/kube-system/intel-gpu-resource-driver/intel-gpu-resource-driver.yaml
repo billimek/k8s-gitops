@@ -1,18 +1,4 @@
 ---
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: OCIRepository
-metadata:
-  name: intel-gpu-resource-driver
-  namespace: kube-system
-spec:
-  interval: 15m
-  layerSelector:
-    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
-    operation: copy
-  ref:
-    tag: 0.12.1
-  url: oci://ghcr.io/intel/intel-gpu-resource-driver-chart
----
 # yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/helmrelease-helm-v2.json
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
@@ -20,9 +6,12 @@ metadata:
   name: intel-gpu-resource-driver
   namespace: kube-system
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: intel-gpu-resource-driver
+    spec:
+      url: oci://ghcr.io/intel/intel-gpu-resource-driver-chart
+      ref:
+        tag: 0.12.1
   interval: 1h
   values:
     cdi:

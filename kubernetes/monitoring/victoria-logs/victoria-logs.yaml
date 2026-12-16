@@ -1,19 +1,4 @@
 ---
-# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/source.toolkit.fluxcd.io/ocirepository_v1.json
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: OCIRepository
-metadata:
-  name: victoria-logs-charts
-  namespace: monitoring
-spec:
-  interval: 2h
-  layerSelector:
-    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
-    operation: copy
-  ref:
-    tag: 0.13.15
-  url: oci://ghcr.io/victoriametrics/helm-charts/victoria-logs-single
----
 # yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/helmrelease-helm-v2.json
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
@@ -21,9 +6,12 @@ metadata:
   name: victoria-logs
   namespace: monitoring
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: victoria-logs-charts
+    spec:
+      url: oci://ghcr.io/victoriametrics/helm-charts/victoria-logs-single
+      ref:
+        tag: 0.13.15
   interval: 1h
   install:
     createNamespace: true

@@ -45,7 +45,7 @@ tool that creates, updates, deletes, scales, execs, or pushes requires explicit 
 
 **Patterns**:
 - **Cluster**: Single homelab cluster, 1 control plane + 7 workers (Talos)
-- **Primary**: OCIRepository + chartRef (exceptions: minecraft uses HelmRepository)
+- **Primary**: inline OCIRepository chart template on the HelmRelease (`spec.chart.kind: OCIRepository` with `spec.chart.spec.url` and `ref.tag`); exceptions: minecraft uses HelmRepository
 - **Ingress**: Envoy Gateway with HTTPRoute (NOT Traefik/Ingress)
 - **Gateways**: `internal` (LAN + Tailscale, 10.0.6.151) and `public` (internet-facing, 10.0.6.150), both in `kube-system`
 - **Storage**: Ceph block (default), NFS media mounts, kopiur+Kopia backups
@@ -109,7 +109,7 @@ persistence:
 
 App-template 5.2+ (common library 5.2+) renders `ExternalSecret` objects natively from
 `values.externalSecrets` — prefer this over a standalone `ExternalSecret` manifest for any
-app already on the `app-template` chartRef (see the `new-app` skill for the template).
+app already on the `app-template` chart (see the `new-app` skill for the template).
 `target.name` is what other fields (`envFrom.secretRef.name`, `persistence.*.name`) actually
 reference, so set it explicitly; it does not follow the ConfigMap naming convention above.
 The generated object's own name does follow that convention though — a single

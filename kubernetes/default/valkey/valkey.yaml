@@ -6,10 +6,12 @@ metadata:
   name: valkey
   namespace: default
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: app-template
-    namespace: flux-system
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.4.0
   interval: 1h
   values:
     defaultPodOptions:

@@ -185,7 +185,7 @@ jobs:
           - Custom dependencies managed via regex in YAML files
 
           Architecture details relevant to impact assessment:
-          - **Flux pattern**: OCIRepository + chartRef (exceptions: minecraft uses HelmRepository)
+          - **Flux pattern**: inline OCIRepository chart template, `spec.chart.kind: OCIRepository` (exceptions: minecraft uses HelmRepository)
           - **Ingress**: Envoy Gateway with HTTPRoute only (NOT Traefik/Ingress)
           - **Storage**: Ceph block (default), NFS media mounts, kopiur + Kopia backups
           - **Secrets**: ExternalSecret CRDs only (no plaintext secrets)
@@ -590,7 +590,7 @@ jobs:
           - Custom dependencies managed via regex in YAML files
 
           Architecture details relevant to impact assessment:
-          - **Flux pattern**: OCIRepository + chartRef (exceptions: minecraft uses HelmRepository)
+          - **Flux pattern**: inline OCIRepository chart template, `spec.chart.kind: OCIRepository` (exceptions: minecraft uses HelmRepository)
           - **Ingress**: Envoy Gateway with HTTPRoute only (NOT Traefik/Ingress)
           - **Storage**: Ceph block (default), NFS media mounts, kopiur + Kopia backups
           - **Secrets**: ExternalSecret CRDs only (no plaintext secrets)

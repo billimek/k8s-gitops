@@ -16,10 +16,12 @@ metadata:
   name: &app app-name
   namespace: target-namespace
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: app-template
-    namespace: flux-system
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.4.0  # match the tag used by other app-template releases
   interval: 1h
   values:
     defaultPodOptions:

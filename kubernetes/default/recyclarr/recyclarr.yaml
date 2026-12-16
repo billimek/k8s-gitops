@@ -1,19 +1,4 @@
 ---
-# yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/ocirepository-source-v1.json
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: OCIRepository
-metadata:
-  name: recyclarr
-  namespace: default
-spec:
-  interval: 30m
-  layerSelector:
-    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
-    operation: copy
-  ref:
-    tag: 9.1.0
-  url: oci://ghcr.io/recyclarr/charts/recyclarr
----
 # yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/external-secrets.io/externalsecret_v1.json
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
@@ -47,9 +32,12 @@ metadata:
   name: recyclarr
   namespace: default
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: recyclarr
+    spec:
+      url: oci://ghcr.io/recyclarr/charts/recyclarr
+      ref:
+        tag: 9.1.0
   interval: 1h
   values:
     apiKey:
