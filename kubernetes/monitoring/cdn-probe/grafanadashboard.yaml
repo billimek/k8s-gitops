@@ -37,7 +37,7 @@ spec:
           },
           "targets": [
             {
-              "expr": "avg by (host, target) (avg_over_time(cdn_probe_slow[$__range]))",
+              "expr": "avg by (host, target) (avg_over_time(cdn_probe_slow{target=~\"fastly|cloudflare|cachefly\"}[$__range]))",
               "legendFormat": "{{host}} {{target}}",
               "instant": true,
               "refId": "A"
@@ -150,7 +150,7 @@ spec:
           },
           "targets": [
             {
-              "expr": "max by (host, target) (cdn_probe_speed_bytes_per_second) * 8 / 1e6",
+              "expr": "max by (host, target) (cdn_probe_speed_bytes_per_second{target=~\"fastly|cloudflare|cachefly\"}) * 8 / 1e6",
               "legendFormat": "{{host}} {{target}}",
               "instant": true,
               "refId": "A"
@@ -207,7 +207,7 @@ spec:
           },
           "targets": [
             {
-              "expr": "max by (host, target) (cdn_probe_slow + 2 * (1 - cdn_probe_success))",
+              "expr": "max by (host, target) (cdn_probe_slow{target=~\"fastly|cloudflare|cachefly\"} + 2 * (1 - cdn_probe_success{target=~\"fastly|cloudflare|cachefly\"}))",
               "legendFormat": "{{host}} {{target}}",
               "refId": "A"
             }
@@ -274,7 +274,7 @@ spec:
           },
           "targets": [
             {
-              "expr": "max by (host, target) (cdn_probe_speed_bytes_per_second) * 8 / 1e6",
+              "expr": "max by (host, target) (cdn_probe_speed_bytes_per_second{target=~\"fastly|cloudflare|cachefly\"}) * 8 / 1e6",
               "legendFormat": "{{host}} {{target}}",
               "refId": "A"
             }
@@ -313,8 +313,9 @@ spec:
           },
           "options": {
             "legend": {
-              "displayMode": "list",
-              "placement": "bottom"
+              "displayMode": "table",
+              "placement": "right",
+              "calcs": ["lastNotNull"]
             },
             "tooltip": {
               "mode": "multi"
@@ -333,7 +334,7 @@ spec:
           },
           "targets": [
             {
-              "expr": "max by (host, target) (cdn_probe_ttfb_seconds)",
+              "expr": "max by (host, target) (cdn_probe_ttfb_seconds{target=~\"fastly|cloudflare|cachefly\"})",
               "legendFormat": "{{host}} {{target}}",
               "refId": "A"
             }
@@ -372,7 +373,7 @@ spec:
           },
           "targets": [
             {
-              "expr": "max by (host, target) (cdn_probe_connect_seconds)",
+              "expr": "max by (host, target) (cdn_probe_connect_seconds{target=~\"fastly|cloudflare|cachefly\"})",
               "legendFormat": "{{host}} {{target}}",
               "refId": "A"
             }
@@ -411,19 +412,19 @@ spec:
           },
           "targets": [
             {
-              "expr": "max by (host, target) (cdn_probe_speed_bytes_per_second) * 8 / 1e6",
+              "expr": "max by (host, target) (cdn_probe_speed_bytes_per_second{target=~\"fastly|cloudflare|cachefly\"}) * 8 / 1e6",
               "format": "table",
               "instant": true,
               "refId": "A"
             },
             {
-              "expr": "max by (host, target) (cdn_probe_ttfb_seconds)",
+              "expr": "max by (host, target) (cdn_probe_ttfb_seconds{target=~\"fastly|cloudflare|cachefly\"})",
               "format": "table",
               "instant": true,
               "refId": "B"
             },
             {
-              "expr": "max by (host, target) (cdn_probe_success)",
+              "expr": "max by (host, target) (cdn_probe_success{target=~\"fastly|cloudflare|cachefly\"})",
               "format": "table",
               "instant": true,
               "refId": "C"
