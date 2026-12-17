@@ -1,0 +1,124 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: cdn-probe
+  namespace: monitoring
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.4.0
+  interval: 1h
+  values:
+    defaultPodOptions:
+      securityContext:
+        fsGroup: 1001
+        fsGroupChangePolicy: OnRootMismatch
+        runAsGroup: 1001
+        runAsNonRoot: true
+        runAsUser: 1001
+        seccompProfile:
+          type: RuntimeDefault
+
+    controllers:
+      main:
+        containers:
+          main:
+            image:
+              repository: docker.io/curlimages/curl
+              tag: 8.24.0@sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c
+            command: ["/bin/sh", "/scripts/probe.sh"]
+            env:
+              PROBE_HOST: k8s
+              PROBE_INTERVAL_SECONDS: "900"
+              SLOW_BYTES_PER_SECOND: "1000000"
+            resources:
+              requests:
+                cpu: 10m
+                memory: 16Mi
+              limits:
+                memory: 64Mi
+            probes:
+              liveness: &probes
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: 9101
+                  initialDelaySeconds: 10
+                  periodSeconds: 60
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              readiness: *probes
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop: ["ALL"]
+              readOnlyRootFilesystem: true
+
+    configMaps:
+      scripts:
+        data:
+          probe.sh: |
+            #!/bin/sh
+            OUT=/data/metrics
+            : > "$OUT"
+            httpd -p 9101 -h /data
+
+            probe() {
+              name=$1; url=$2; range=$3
+              if [ -n "$range" ]; then
+                r=$(curl -s -o /dev/null -m 30 -r "$range" -w '%{http_code} %{speed_download} %{time_starttransfer} %{time_connect} %{remote_ip}' "$url")
+              else
+                r=$(curl -s -o /dev/null -m 30 -w '%{http_code} %{speed_download} %{time_starttransfer} %{time_connect} %{remote_ip}' "$url")
+              fi
+              rc=$?
+              set -- $r
+              code=$1; speed=${2%.*}; ttfb=$3; conn=$4; addr=${5:-none}
+              ok=0
+              case "$code" in 200|206) [ "$rc" -eq 0 ] && ok=1 ;; esac
+              slow=0
+              [ "$ok" -eq 1 ] && [ "${speed:-0}" -lt "$SLOW_BYTES_PER_SECOND" ] && slow=1
+              l="host=\"$PROBE_HOST\",target=\"$name\",address=\"$addr\""
+              {
+                echo "cdn_probe_success{$l} $ok"
+                echo "cdn_probe_slow{$l} $slow"
+                echo "cdn_probe_speed_bytes_per_second{$l} ${speed:-0}"
+                echo "cdn_probe_ttfb_seconds{$l} ${ttfb:-0}"
+                echo "cdn_probe_connect_seconds{$l} ${conn:-0}"
+              } >> "$OUT.tmp"
+            }
+
+            while true; do
+              : > "$OUT.tmp"
+              probe fastly https://static.rust-lang.org/dist/rust-1.80.0-x86_64-unknown-linux-gnu.tar.xz 0-4194303
+              probe cloudflare "https://speed.cloudflare.com/__down?bytes=4000000" ""
+              probe cachefly https://cachefly.cachefly.net/100mb.test 0-4194303
+              echo "cdn_probe_last_run_timestamp_seconds{host=\"$PROBE_HOST\"} $(date +%s)" >> "$OUT.tmp"
+              mv "$OUT.tmp" "$OUT"
+              sleep "$PROBE_INTERVAL_SECONDS"
+            done
+
+    persistence:
+      scripts:
+        type: configMap
+        identifier: scripts
+        globalMounts:
+          - path: /scripts
+            readOnly: true
+      data:
+        type: emptyDir
+        globalMounts:
+          - path: /data
+
+    service:
+      app:
+        controller: main
+        ipFamilyPolicy: PreferDualStack
+        ports:
+          metrics:
+            port: 9101

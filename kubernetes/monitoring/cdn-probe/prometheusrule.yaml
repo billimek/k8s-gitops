@@ -1,0 +1,31 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: cdn-probe-rules
+  namespace: monitoring
+spec:
+  groups:
+    - name: cdn-probe.rules
+      rules:
+        - alert: CdnProbeStale
+          annotations:
+            description: '{{ $labels.host }} has not completed a CDN probe run in over an hour.'
+            summary: CDN probe is not running.
+          expr: |
+            (time() - cdn_probe_last_run_timestamp_seconds) > 3600
+          for: 15m
+          labels:
+            severity: warning
+        - alert: CdnProbeHomeSlow
+          annotations:
+            description: 'Home probes to {{ $labels.target }} have been under 8 Mbit/s in over half of runs for the last 2 hours while the cloud VM was not slow to the same target.'
+            summary: Slow downloads from {{ $labels.target }} at home only.
+          expr: |
+            avg by (target) (avg_over_time(cdn_probe_slow{host="k8s"}[2h])) > 0.5
+            unless on (target)
+            avg by (target) (avg_over_time(cdn_probe_slow{host!="k8s"}[2h])) > 0.5
+          for: 30m
+          labels:
+            severity: warning
