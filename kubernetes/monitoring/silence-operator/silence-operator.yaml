@@ -11,7 +11,7 @@ spec:
     spec:
       url: oci://gsoci.azurecr.io/charts/giantswarm/silence-operator
       ref:
-        tag: 0.22.0
+        tag: 0.23.0
   interval: 1h
   values:
     alertmanagerAddress: http://vmalertmanager-stack.monitoring.svc.cluster.local:9093
