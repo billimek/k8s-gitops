@@ -1,0 +1,7 @@
+apiVersion: v1alpha1
+kind: TimeSyncConfig
+ntp:
+  servers:
+    - 10.0.7.1
+    - time.cloudflare.com
+  useNTS: false
