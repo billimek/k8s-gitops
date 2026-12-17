@@ -88,13 +88,14 @@ spec:
               case "$code" in 200|206) [ "$rc" -eq 0 ] && ok=1 ;; esac
               slow=0
               [ "$ok" -eq 1 ] && [ "${speed:-0}" -lt "$SLOW_BYTES_PER_SECOND" ] && slow=1
-              l="host=\"$PROBE_HOST\",target=\"$name\",address=\"$addr\""
+              l="host=\"$PROBE_HOST\",target=\"$name\""
               {
                 echo "cdn_probe_success{$l} $ok"
                 echo "cdn_probe_slow{$l} $slow"
                 echo "cdn_probe_speed_bytes_per_second{$l} ${speed:-0}"
                 echo "cdn_probe_ttfb_seconds{$l} ${ttfb:-0}"
                 echo "cdn_probe_connect_seconds{$l} ${conn:-0}"
+                echo "cdn_probe_address_info{$l,address=\"$addr\"} 1"
               } >> "$OUT.tmp"
             }
 

@@ -30,14 +30,14 @@ spec:
           "title": "Slow share, dashboard range",
           "type": "stat",
           "gridPos": {
-            "h": 5,
-            "w": 8,
+            "h": 6,
+            "w": 9,
             "x": 0,
             "y": 0
           },
           "targets": [
             {
-              "expr": "avg_over_time(cdn_probe_slow[$__range])",
+              "expr": "avg by (host, target) (avg_over_time(cdn_probe_slow[$__range]))",
               "legendFormat": "{{host}} {{target}}",
               "instant": true,
               "refId": "A"
@@ -76,7 +76,9 @@ spec:
             },
             "colorMode": "background",
             "graphMode": "none",
-            "textMode": "value_and_name"
+            "textMode": "value_and_name",
+            "wideLayout": true,
+            "text": {"titleSize": 14, "valueSize": 28}
           }
         },
         {
@@ -84,14 +86,14 @@ spec:
           "title": "Minutes since last run",
           "type": "stat",
           "gridPos": {
-            "h": 5,
-            "w": 8,
-            "x": 8,
+            "h": 6,
+            "w": 6,
+            "x": 9,
             "y": 0
           },
           "targets": [
             {
-              "expr": "(time() - cdn_probe_last_run_timestamp_seconds) / 60",
+              "expr": "(time() - max by (host) (cdn_probe_last_run_timestamp_seconds)) / 60",
               "legendFormat": "{{host}}",
               "instant": true,
               "refId": "A"
@@ -131,7 +133,9 @@ spec:
             },
             "colorMode": "background",
             "graphMode": "none",
-            "textMode": "value_and_name"
+            "textMode": "value_and_name",
+            "wideLayout": true,
+            "text": {"titleSize": 14, "valueSize": 28}
           }
         },
         {
@@ -139,14 +143,14 @@ spec:
           "title": "Latest speed",
           "type": "stat",
           "gridPos": {
-            "h": 5,
-            "w": 8,
-            "x": 16,
+            "h": 6,
+            "w": 9,
+            "x": 15,
             "y": 0
           },
           "targets": [
             {
-              "expr": "cdn_probe_speed_bytes_per_second * 8 / 1e6",
+              "expr": "max by (host, target) (cdn_probe_speed_bytes_per_second) * 8 / 1e6",
               "legendFormat": "{{host}} {{target}}",
               "instant": true,
               "refId": "A"
@@ -186,7 +190,9 @@ spec:
             },
             "colorMode": "background",
             "graphMode": "none",
-            "textMode": "value_and_name"
+            "textMode": "value_and_name",
+            "wideLayout": true,
+            "text": {"titleSize": 14, "valueSize": 28}
           }
         },
         {
@@ -194,14 +200,14 @@ spec:
           "title": "Each run: slow (red) or fine (green)",
           "type": "state-timeline",
           "gridPos": {
-            "h": 9,
+            "h": 7,
             "w": 24,
             "x": 0,
-            "y": 5
+            "y": 6
           },
           "targets": [
             {
-              "expr": "cdn_probe_slow + 2 * (1 - cdn_probe_success)",
+              "expr": "max by (host, target) (cdn_probe_slow + 2 * (1 - cdn_probe_success))",
               "legendFormat": "{{host}} {{target}}",
               "refId": "A"
             }
@@ -264,11 +270,11 @@ spec:
             "h": 9,
             "w": 24,
             "x": 0,
-            "y": 14
+            "y": 13
           },
           "targets": [
             {
-              "expr": "cdn_probe_speed_bytes_per_second * 8 / 1e6",
+              "expr": "max by (host, target) (cdn_probe_speed_bytes_per_second) * 8 / 1e6",
               "legendFormat": "{{host}} {{target}}",
               "refId": "A"
             }
@@ -323,11 +329,11 @@ spec:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 23
+            "y": 22
           },
           "targets": [
             {
-              "expr": "cdn_probe_ttfb_seconds",
+              "expr": "max by (host, target) (cdn_probe_ttfb_seconds)",
               "legendFormat": "{{host}} {{target}}",
               "refId": "A"
             }
@@ -362,11 +368,11 @@ spec:
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 23
+            "y": 22
           },
           "targets": [
             {
-              "expr": "cdn_probe_connect_seconds",
+              "expr": "max by (host, target) (cdn_probe_connect_seconds)",
               "legendFormat": "{{host}} {{target}}",
               "refId": "A"
             }
@@ -401,23 +407,23 @@ spec:
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 31
+            "y": 30
           },
           "targets": [
             {
-              "expr": "cdn_probe_speed_bytes_per_second * 8 / 1e6",
+              "expr": "max by (host, target) (cdn_probe_speed_bytes_per_second) * 8 / 1e6",
               "format": "table",
               "instant": true,
               "refId": "A"
             },
             {
-              "expr": "cdn_probe_ttfb_seconds",
+              "expr": "max by (host, target) (cdn_probe_ttfb_seconds)",
               "format": "table",
               "instant": true,
               "refId": "B"
             },
             {
-              "expr": "cdn_probe_success",
+              "expr": "max by (host, target) (cdn_probe_success)",
               "format": "table",
               "instant": true,
               "refId": "C"
@@ -436,6 +442,7 @@ spec:
                   "job": true,
                   "instance": true,
                   "endpoint": true,
+                  "address": true,
                   "namespace": true,
                   "service": true,
                   "container": true
@@ -453,7 +460,8 @@ spec:
             "overrides": []
           },
           "options": {
-            "showHeader": true
+            "showHeader": true,
+            "sortBy": [{"displayName": "Mbit/s", "desc": true}]
           }
         }
       ]
