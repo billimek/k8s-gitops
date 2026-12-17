@@ -67,7 +67,12 @@ spec:
             #!/bin/sh
             OUT=/data/metrics
             : > "$OUT"
-            httpd -p 9101 -h /data
+            serve() {
+              while true; do
+                { printf 'HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nConnection: close\r\n\r\n'; cat "$OUT"; } | nc -l -p 9101 > /dev/null 2>&1
+              done
+            }
+            serve &
 
             probe() {
               name=$1; url=$2; range=$3
