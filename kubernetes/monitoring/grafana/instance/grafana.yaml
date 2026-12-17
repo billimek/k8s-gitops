@@ -36,6 +36,10 @@ spec:
       callback_url: http://grafana-service.monitoring.svc.cluster.local:3000/
     server:
       root_url: https://grafana.eviljungle.com
+    database:
+      wal: "true"
+      query_retries: "10"
+      transaction_retries: "10"
     date_formats:
       use_browser_locale: "true"
   deployment:
