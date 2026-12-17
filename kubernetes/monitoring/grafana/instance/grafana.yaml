@@ -31,6 +31,9 @@ spec:
       angular_support_enabled: "true"
       allow_embedding: "true"
       cookie_samesite: grafana
+    rendering:
+      server_url: http://grafana-image-renderer.monitoring.svc.cluster.local:8081/render
+      callback_url: http://grafana-service.monitoring.svc.cluster.local:3000/
     server:
       root_url: https://grafana.eviljungle.com
     date_formats:
