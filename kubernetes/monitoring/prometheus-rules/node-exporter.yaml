@@ -107,6 +107,14 @@ spec:
       annotations:
         summary: "Host high CPU load (instance {{ $labels.instance }})"
         description: "CPU load is > 80%\n  VALUE = {{ $value }}\n  LABELS: {{ $labels }}"
+    - alert: HostCpuCoreStuckInKernel
+      expr: rate(node_cpu_seconds_total{mode="system"}[5m]) > 0.9
+      for: 30m
+      labels:
+        severity: warning
+      annotations:
+        summary: "Host CPU core stuck in kernel (instance {{ $labels.instance }})"
+        description: "CPU {{ $labels.cpu }} has been over 90% system time for 30 minutes\n  VALUE = {{ $value }}\n  LABELS: {{ $labels }}"
     - alert: HostSwapIsFillingUp
       expr: ((1 - (node_memory_SwapFree_bytes / node_memory_SwapTotal_bytes)) * 100 > 80) unless on(instance) ({__name__=~".+", instance="nas.home:9100"})
       for: 5m

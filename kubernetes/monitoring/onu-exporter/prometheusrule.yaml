@@ -92,3 +92,20 @@ spec:
           for: 15m
           labels:
             severity: warning
+
+        - alert: ONUUnreachableBurst
+          annotations:
+            summary: Fiber ONU stopped answering pings, possibly rebooted.
+            description: '{{ $value | printf "%.0f" }} pings to the ONU were lost in 5 minutes while the router answered.'
+          expr: |
+            (
+              increase(smokeping_requests_total{host="192.168.11.1"}[5m])
+              - increase(smokeping_response_duration_seconds_count{host="192.168.11.1"}[5m]) > 30
+            )
+            unless on ()
+            (
+              increase(smokeping_requests_total{host="10.0.7.1"}[5m])
+              - increase(smokeping_response_duration_seconds_count{host="10.0.7.1"}[5m]) > 30
+            )
+          labels:
+            severity: warning
