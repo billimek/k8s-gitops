@@ -11,7 +11,7 @@ spec:
     spec:
       url: oci://ghcr.io/rook/rook-ceph-cluster
       ref:
-        tag: 1.21.4
+        tag: 1.21.5
   interval: 30m
   values:
     monitoring:
