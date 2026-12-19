@@ -132,7 +132,7 @@ spec:
           app:
             image:
               repository: jwonder/miniflux-mcp
-              tag: 0.9.0@sha256:683cda8ad80aa1558abd99bd8033b4716ffe003b4b299b7dfd08bd8555bd4455
+              tag: 0.9.1@sha256:7fd68ac550bf980fb34cd5a6acbea0fb8f0b25ab999527b8d64c011bf7dd691e
             env:
               MCP_TRANSPORT: streamable-http
               MCP_HTTP_ADDR: ":8080"
