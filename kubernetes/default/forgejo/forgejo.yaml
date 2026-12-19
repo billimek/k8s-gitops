@@ -11,7 +11,7 @@ spec:
     spec:
       url: oci://code.forgejo.org/forgejo-helm/forgejo
       ref:
-        tag: 17.3.4
+        tag: 17.3.5
   interval: 1h
   values:
     replicaCount: 1
