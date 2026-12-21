@@ -112,5 +112,45 @@
       "mcp__github__get_tag",
       "mcp__github__get_me"
     ]
+  },
+  "disableClaudeAiConnectors": true,
+  "deniedMcpServers": [
+    {
+      "serverName": "codebase-memory-mcp"
+    },
+    {
+      "serverName": "mcp-nixos"
+    }
+  ],
+  "enabledPlugins": {
+    "cowork-plugin-management@synced": false,
+    "category-health-check@synced": false,
+    "pdf-viewer@synced": false,
+    "design@synced": false
+  },
+  "skillOverrides": {
+    "dataviz": "off",
+    "claude-api": "off",
+    "claude-approvals": "off",
+    "eval-builder": "off",
+    "keybindings-help": "off",
+    "schedule": "off",
+    "anthropic-skills:android-widget-builder": "off",
+    "anthropic-skills:iphone-widget-builder": "off",
+    "anthropic-skills:built-in-browser": "off",
+    "anthropic-skills:computer-use": "off",
+    "anthropic-skills:deep-research": "off",
+    "anthropic-skills:docs": "off",
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:google-workspace": "off",
+    "anthropic-skills:import-memory": "off",
+    "anthropic-skills:morning": "off",
+    "anthropic-skills:pdf": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:skill-creator": "off",
+    "anthropic-skills:xlsx": "off",
+    "codebase-memory": "off",
+    "glimmer-fork-build": "off",
+    "glimmer-fork-sync": "off"
   }
 }
