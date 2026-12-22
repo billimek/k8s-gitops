@@ -11,8 +11,8 @@ spec:
     spec:
       url: oci://ghcr.io/home-operations/charts/drm-exporter
       ref:
-        tag: 0.3.6
-        digest: sha256:167a79ca9783720fcea151614833e1d89762c6db927705eafa38174d3cfd9d7a
+        tag: 0.3.7
+        digest: sha256:b5de6781ba1aa026e4f8ebb5c24b5263794a787656143dcdc4c45d791d4e4bcc
   interval: 1h
   values:
     fullnameOverride: drm-exporter
