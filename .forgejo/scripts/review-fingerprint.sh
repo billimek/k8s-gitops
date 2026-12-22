@@ -39,7 +39,7 @@ fi
 # fingerprints, so a prompt/routing/script change always forces a fresh review.
 # The glob picks up the symlinked shared scripts too -- cat follows them, so an
 # edit on the .github/ side invalidates Forgejo fingerprints as well.
-config_hash="$(cat .forgejo/workflows/renovate-review.yaml .forgejo/scripts/*.sh 2>/dev/null \
+config_hash="$(cat .forgejo/workflows/renovate-review.yaml .forgejo/scripts/*.sh .forgejo/prompts/*.md 2>/dev/null \
   | sha256sum | cut -c1-12)"
 
 fp="${patch_id}-${config_hash}"

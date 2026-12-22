@@ -119,6 +119,9 @@ jobs:
         env:
           FORGEJO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MUST_CHECK_FILE: ${{ steps.model_tier.outputs.must_check_file }}
+          PROFILE: ${{ steps.model_tier.outputs.profile }}
+          OLD_BUILD: ${{ steps.model_tier.outputs.old_build }}
+          NEW_BUILD: ${{ steps.model_tier.outputs.new_build }}
         run: |
           source .forgejo/scripts/forgejo-api.sh
           {
@@ -130,6 +133,11 @@ jobs:
             cat "$MUST_CHECK_FILE"
           } > pr-context.md
           bash .forgejo/scripts/append-platform-versions.sh
+          if [[ "$PROFILE" == "silo" ]]; then
+            if ! bash .forgejo/scripts/silo-evidence.sh "$OLD_BUILD" "$NEW_BUILD" > silo-evidence.md; then
+              echo "Upstream evidence could not be collected; see the job log." > silo-evidence.md
+            fi
+          fi
 
       - name: Append flate evidence
         # flate is pre-baked on PATH in the runner image; no Setup Flate step needed.
@@ -153,7 +161,7 @@ jobs:
 
       - name: Generate review
         id: claude
-        if: ${{ steps.gate.outputs.gated == 'true' && steps.fingerprint.outputs.skip != 'true' }}
+        if: ${{ steps.gate.outputs.gated == 'true' && steps.fingerprint.outputs.skip != 'true' && steps.model_tier.outputs.profile != 'silo' }}
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # `gh` is pointed at github.com for upstream research (release notes, issues).
@@ -442,14 +450,6 @@ jobs:
           Write `APPROVED` to verdict.txt, with a brief summary in review.md that states
           which release notes range and which repo files were checked.
 
-          **Silo exception**: Silo publishes no release notes. When `pr-context.md` has an
-          `Upstream evidence (silo ...)` section with commit subjects and changed files, it
-          counts as release notes for the full range, so missing release notes are not an
-          Unknown. `APPROVED` still requires checking every listed env var, classifying each
-          migration, and completing the upstream issue search. Write `COMMENT` if the evidence
-          could not be fetched, or if it may be truncated (more than 150 commits in range, or
-          300 changed files listed).
-
           Structure review.md as follows (omit empty sections). **A non-empty `New
           features worth adopting` or `Known issues` section is what decides `COMMENT` vs
           `APPROVED` above.** Only a `- ` bullet in one of these two sections counts; prose on
@@ -538,6 +538,17 @@ jobs:
             exit "$rc"
           }
 
+      - name: Generate review (silo)
+        if: ${{ steps.gate.outputs.gated == 'true' && steps.fingerprint.outputs.skip != 'true' && steps.model_tier.outputs.profile == 'silo' }}
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GH_HOST: github.com
+          GITHUB_API_URL: https://api.github.com
+          GH_TOKEN: ${{ secrets.GH_COM_TOKEN }}
+          MODEL: ${{ steps.model_tier.outputs.model }}
+          MAX_TURNS: ${{ steps.model_tier.outputs.max_turns }}
+        run: bash .forgejo/scripts/silo-review.sh
+
       - name: Check escalation
         id: escalation
         if: ${{ steps.gate.outputs.gated == 'true' && steps.fingerprint.outputs.skip != 'true' }}
@@ -616,14 +627,6 @@ jobs:
           unsatisfied on purpose and waits for a human to look before it merges; otherwise
           `APPROVED`. `gh` is pointed at github.com (not this repo) for upstream research only —
           `pr-context.md` already has everything about this PR.
-
-          Silo exception: Silo publishes no release notes. When `pr-context.md` has an
-          `Upstream evidence (silo ...)` section with commit subjects and changed files, it
-          counts as release notes for the full range, so missing release notes are not an
-          Unknown. `APPROVED` still requires checking every listed env var, classifying each
-          migration, and completing the upstream issue search. Write `COMMENT` if the evidence
-          could not be fetched, or if it may be truncated (more than 150 commits in range, or
-          300 changed files listed).
 
           Structure review.md exactly as (omit empty sections). **A non-empty `New features
           worth adopting` or `Known issues` section is what decides `COMMENT` vs `APPROVED`
