@@ -99,7 +99,7 @@ spec:
         schedule: "H 3 * * *"
 
       - app: radarr
-        capacity: 3Gi
+        capacity: 5Gi
         schedule: "H */12 * * *"
 
       - app: recyclarr
