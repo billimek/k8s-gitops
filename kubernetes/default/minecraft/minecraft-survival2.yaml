@@ -74,7 +74,7 @@ spec:
           app:
             image:
               repository: ghcr.io/itzg/minecraft-server
-              tag: 2026.12.0@sha256:a24eddcd8030a3d1debf24ab0a569203838481abf77bcf8225c9ee4254b066b1
+              tag: 2026.12.1@sha256:d71916ce6996a920963e385a9b48fb1888a96ca1c430e9a2290404f094d234c1
             env:
               EULA: "true"
               TYPE: PAPER
