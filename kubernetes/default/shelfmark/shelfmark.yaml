@@ -117,7 +117,7 @@ spec:
           app:
             image:
               repository: ghcr.io/calibrain/shelfmark-lite
-              tag: v1.8.0@sha256:3890c24eb882c68fdf531973b22d9cf96305009cf0e2bb8a158a9af4e873c13f
+              tag: v1.9.0@sha256:ca79511f02d4fa2764e929b52e90a26c37e3e6faa38e52ba156b93422ae70ad9
             args:
               - --access-logfile=-
               - --error-logfile=-
