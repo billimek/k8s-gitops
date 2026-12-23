@@ -117,7 +117,7 @@ spec:
 
       - app: silo
         runAsUser: "1000"
-        capacity: 20Gi
+        capacity: 50Gi
         schedule: "H 3 * * *"
 
       - app: sonarr
