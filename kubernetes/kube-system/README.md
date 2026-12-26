@@ -72,7 +72,7 @@ Leverage Intel-based iGPU via the [intel-gpu-resource-driver](https://github.com
 
 # nfs-scalers
 
-Native Kubernetes [HorizontalPodAutoscalers](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) that scale NFS-dependent apps to 0 replicas when the NAS (`nas.home:2049`) is unavailable. Uses the `HPAScaleToZero` feature gate and [prometheus-adapter](../monitoring/prometheus-adapter/) to expose the `probe_success` blackbox metric to the HPA external metrics API.
+Native Kubernetes [HorizontalPodAutoscalers](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) that scale NFS-dependent apps to 0 replicas when the NAS (`nas.home:2049`) is unavailable. Uses `minReplicas: 0` (the `HPAScaleToZero` feature, beta and enabled by default since Kubernetes 1.38) and [prometheus-adapter](../monitoring/prometheus-adapter/) to expose the `probe_success` blackbox metric to the HPA external metrics API.
 
 * [nfs-scalers/resourceset-nfs-scalers.yaml](nfs-scalers/resourceset-nfs-scalers.yaml)
 

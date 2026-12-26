@@ -2,13 +2,11 @@ apiVersion: v1alpha1
 kind: KubeAPIServerConfig
 extraArgs:
   enable-aggregator-routing: "true"
-  feature-gates: HPAScaleToZero=true
 ---
 apiVersion: v1alpha1
 kind: KubeControllerManagerConfig
 extraArgs:
   bind-address: 0.0.0.0
-  feature-gates: HPAScaleToZero=true
 ---
 apiVersion: v1alpha1
 kind: KubeCoreDNSConfig
