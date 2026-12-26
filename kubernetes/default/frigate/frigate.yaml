@@ -18,7 +18,7 @@ spec:
     defaultPodOptions:
       resourceClaims:
         - name: gpu
-          resourceClaimName: frigate-gpu
+          resourceClaimName: igpu-media
       affinity:
         nodeAffinity:
           # Soft preferences - scheduler tries these in order but allows fallback
@@ -96,22 +96,6 @@ spec:
                 cpu: 1500m
               limits:
                 memory: 5000Mi
-
-    rawResources:
-      gpu:
-        forceRename: frigate-gpu
-        manifest:
-          apiVersion: resource.k8s.io/v1
-          kind: ResourceClaim
-          spec:
-            devices:
-              requests:
-                - name: gpu
-                  exactly:
-                    deviceClassName: gpu.intel.com
-                    selectors:
-                      - cel:
-                          expression: device.attributes["gpu.intel.com"].pciId == "0x46d1"
 
     persistence:
       config:
