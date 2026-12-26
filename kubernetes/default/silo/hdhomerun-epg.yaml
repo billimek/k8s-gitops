@@ -1,0 +1,69 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: hdhomerun-epg
+  namespace: default
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.4.0
+  interval: 1h
+  values:
+    defaultPodOptions:
+      securityContext:
+        fsGroup: 1001
+        fsGroupChangePolicy: OnRootMismatch
+        runAsGroup: 1001
+        runAsNonRoot: true
+        runAsUser: 1001
+        seccompProfile:
+          type: RuntimeDefault
+
+    controllers:
+      hdhomerun-epg:
+        containers:
+          app:
+            image:
+              repository: ghcr.io/thekoma/hdhomerunepgxml
+              tag: 2026.11.2@sha256:8ddf2f77cf76b2050777b7d10d554ab9091e934fde4d32424b085d569a0242ec
+            env:
+              HDHOMERUN_HOST: 10.0.3.3
+            probes:
+              liveness: &probe
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /healthcheck
+                    port: &port 8000
+              readiness: *probe
+            resources:
+              requests:
+                cpu: 50m
+                memory: 192Mi
+              limits:
+                memory: 512Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                  - ALL
+              readOnlyRootFilesystem: true
+
+    service:
+      app:
+        controller: hdhomerun-epg
+        ports:
+          http:
+            port: *port
+
+    persistence:
+      data:
+        type: emptyDir
+      tmp:
+        type: emptyDir
