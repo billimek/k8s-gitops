@@ -52,7 +52,6 @@
       matchDatasources: ["docker"],
       matchPackageNames: [
         "ghcr.io/cloudnative-pg/postgresql",
-        "ghcr.io/cloudnative-pg/pgvector",
       ],
       groupName: "CNPG Postgres",
       automerge: false,
@@ -62,12 +61,6 @@
       matchDatasources: ["docker"],
       matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
       versioning: "regex:^(?<major>\\d+)\\.(?<minor>\\d+)-(?<patch>\\d+)-(?<compatibility>standard-trixie)$",
-    },
-    {
-      description: "CNPG pgvector tags: 0.8.7-18-trixie",
-      matchDatasources: ["docker"],
-      matchPackageNames: ["ghcr.io/cloudnative-pg/pgvector"],
-      versioning: "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-(?<compatibility>18-trixie)$",
     },
     {
       description: "CNPG Postgres major upgrades are done by hand",

@@ -12,7 +12,7 @@ spec:
   # using only 1 replica: very difficult to drain the node where postgres is running
   # using more than 1 replica: write amplification issues when leveraging replicated storage (e.g. ceph)
   instances: 2
-  imageName: ghcr.io/cloudnative-pg/postgresql:18.1-202512290807-standard-trixie@sha256:f445b2f8e9b4b3b9a4df56d944c976a2d7eb9b50280f3a6986b0fc7c422f7f27
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-202612210809-standard-trixie@sha256:098d55e73d851849dc7eb0cc4d7f2c93c33c57696bcccccedbde746641e21b54
   primaryUpdateStrategy: unsupervised
   primaryUpdateMethod: switchover  # promote replica on updates/drains so node drains don't stall
   storage:
@@ -34,10 +34,6 @@ spec:
         passwordSecret:
           name: miniflux-postgres-user
   postgresql:
-    extensions:
-      - name: pgvector
-        image:
-          reference: ghcr.io/cloudnative-pg/pgvector:0.8.7-18-trixie@sha256:c07bb083581455d4b7c35f337bf72b5483e076d796e75f0c0ca460f34fdc52f1
     parameters:
       max_connections: "300"
       shared_buffers: 512MB
