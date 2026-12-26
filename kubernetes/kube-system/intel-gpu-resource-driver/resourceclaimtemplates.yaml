@@ -1,0 +1,69 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/resource.k8s.io/resourceclaimtemplate_v1.json
+apiVersion: resource.k8s.io/v1
+kind: ResourceClaimTemplate
+metadata:
+  name: gpu-detect
+  namespace: default
+spec:
+  spec:
+    devices:
+      requests:
+        - name: gpu
+          # Listed in order of preference
+          firstAvailable:
+            - name: raptorlake
+              deviceClassName: gpu.intel.com
+              selectors:
+                - cel:
+                    expression: device.attributes["gpu.intel.com"].pciId == "0xa7a9"
+              capacity:
+                requests:
+                  millicores: "500"
+            - name: n100
+              deviceClassName: gpu.intel.com
+              selectors:
+                - cel:
+                    expression: device.attributes["gpu.intel.com"].pciId == "0x46d1"
+              capacity:
+                requests:
+                  millicores: "500"
+            - name: any
+              deviceClassName: gpu.intel.com
+              capacity:
+                requests:
+                  millicores: "500"
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/resource.k8s.io/resourceclaimtemplate_v1.json
+apiVersion: resource.k8s.io/v1
+kind: ResourceClaimTemplate
+metadata:
+  name: gpu-transcode
+  namespace: default
+spec:
+  spec:
+    devices:
+      requests:
+        - name: gpu
+          firstAvailable:
+            - name: raptorlake
+              deviceClassName: gpu.intel.com
+              selectors:
+                - cel:
+                    expression: device.attributes["gpu.intel.com"].pciId == "0xa7a9"
+              capacity:
+                requests:
+                  millicores: "250"
+            - name: n100
+              deviceClassName: gpu.intel.com
+              selectors:
+                - cel:
+                    expression: device.attributes["gpu.intel.com"].pciId == "0x46d1"
+              capacity:
+                requests:
+                  millicores: "250"
+            - name: any
+              deviceClassName: gpu.intel.com
+              capacity:
+                requests:
+                  millicores: "250"

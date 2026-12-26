@@ -25,4 +25,4 @@ spec:
           labels: {severity: warning}
           annotations:
             summary: GPU video engine load is sustained above 90%
-            description: Hardware transcodes on this node may be saturating the video engine. Check concurrent Plex and Silo transcodes sharing the igpu-media claim.
+            description: Hardware transcodes on this node may be saturating the video engine. Check concurrent Plex and Silo transcodes on this node's GPU.

@@ -17,7 +17,7 @@ spec:
     defaultPodOptions:
       resourceClaims:
         - name: gpu
-          resourceClaimName: silo
+          resourceClaimTemplateName: gpu-transcode
       securityContext:
         fsGroup: 1000
         fsGroupChangePolicy: OnRootMismatch
@@ -116,7 +116,17 @@ spec:
           terminationGracePeriodSeconds: 700
           resourceClaims:
             - name: gpu
-              resourceClaimName: igpu-media
+              resourceClaimTemplateName: gpu-transcode
+          affinity:
+            nodeAffinity:
+              preferredDuringSchedulingIgnoredDuringExecution:
+                - weight: 100
+                  preference:
+                    matchExpressions:
+                      - key: intel.feature.node.kubernetes.io/gpu-family
+                        operator: In
+                        values:
+                          - raptrlake
         initContainers:
           wait-for-api:
             image:
@@ -183,18 +193,6 @@ spec:
         type: emptyDir
         globalMounts:
           - path: /tmp
-
-    rawResources:
-      gpu:
-        manifest:
-          apiVersion: resource.k8s.io/v1
-          kind: ResourceClaim
-          spec:
-            devices:
-              requests:
-                - name: gpu
-                  exactly:
-                    deviceClassName: gpu.intel.com
 
     route:
       app:

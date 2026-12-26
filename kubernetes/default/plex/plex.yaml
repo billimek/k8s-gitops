@@ -17,7 +17,7 @@ spec:
     defaultPodOptions:
       resourceClaims:
         - name: gpu
-          resourceClaimName: igpu-media
+          resourceClaimTemplateName: gpu-transcode
       securityContext:
         fsGroup: 1000
         fsGroupChangePolicy: OnRootMismatch
@@ -29,34 +29,14 @@ spec:
         supplementalGroups: [44]
       affinity:
         nodeAffinity:
-          # Soft preferences - scheduler tries these in order but allows fallback
           preferredDuringSchedulingIgnoredDuringExecution:
-            # Tier 1: Intel N100 (Gen 12 Xe) - Best transcoding + AV1 decode
             - weight: 100
               preference:
                 matchExpressions:
-                  - key: intel.feature.node.kubernetes.io/gpu-gen
-                    operator: In
-                    values:
-                      - "12"
-            # Tier 2: Coffee Lake UHD 630 - Excellent transcoding
-            # Includes: k8s-i (i5-8500T), k8s-a (i5-9500T via GVT-g when fixed)
-            - weight: 70
-              preference:
-                matchExpressions:
                   - key: intel.feature.node.kubernetes.io/gpu-family
                     operator: In
                     values:
-                      - "coffeelake"
-            # Tier 3: Kaby Lake HD 630 - Good transcoding
-            # Includes: k8s-b (i3-7100)
-            - weight: 50
-              preference:
-                matchExpressions:
-                  - key: intel.feature.node.kubernetes.io/gpu-family
-                    operator: In
-                    values:
-                      - "kabylake"
+                      - raptrlake
 
     externalSecrets:
       plex:
@@ -146,22 +126,6 @@ spec:
                 subPath: transcode
               - path: /tmp
                 subPath: tmp
-
-    rawResources:
-      gpu:
-        forceRename: igpu-media
-        manifest:
-          apiVersion: resource.k8s.io/v1
-          kind: ResourceClaim
-          spec:
-            devices:
-              requests:
-                - name: gpu
-                  exactly:
-                    deviceClassName: gpu.intel.com
-                    selectors:
-                      - cel:
-                          expression: device.attributes["gpu.intel.com"].pciId == "0xa7a9"
 
     route:
       app:
