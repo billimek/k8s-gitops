@@ -59,8 +59,7 @@ spec:
               timeoutSeconds: 10
               failureThreshold: 6 # tolerate a transient disk stall instead of killing the mon
         muteHealthWarning:
-          # CVE-2025-30156: CSI client keys are pinned to aes (aes256k requires kernel 7.0+)
-          # - accepted until node kernels catch up
+          # CVE-2025-30156: muted until aes is removed from allowed ciphers
           AUTH_INSECURE_CLIENT_KEY_TYPE:
             policy: mute
           AUTH_INSECURE_KEYS_ALLOWED:
@@ -91,7 +90,10 @@ spec:
             keyRotationPolicy: KeyGeneration
             keyGeneration: 2 # CVE-2025-30156: rotate mon/mgr/osd keys off insecure aes cephx key type
           csi:
-            keyType: aes # aes256k requires kernel 7.0+
+            keyRotationPolicy: KeyGeneration
+            keyGeneration: 2
+            keepPriorKeyCountMax: 1 # mounted volumes use the prior key until remounted
+            keyType: aes256k
       network:
         provider: host
         connections:
