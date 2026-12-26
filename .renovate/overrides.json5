@@ -17,6 +17,10 @@
       description: "Victoria Logs - 3-day cooldown before raising upgrade PRs",
       matchDatasources: ["docker"],
       matchPackageNames: ["/victoriametrics\\/helm-charts\\/victoria-logs/"],
+      // the Helm index publishes release timestamps, the OCI registry does not
+      overrideDatasource: "helm",
+      overridePackageName: "{{{replace 'ghcr.io/victoriametrics/helm-charts/' '' packageName}}}",
+      registryUrls: ["https://victoriametrics.github.io/helm-charts/"],
       minimumReleaseAge: "3 days",
     },
     {
