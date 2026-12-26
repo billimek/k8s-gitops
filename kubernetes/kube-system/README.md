@@ -66,9 +66,19 @@ Using [external-secrets](https://external-secrets.io) & [1Password connect](http
 
 # intel GPU resource driver
 
-Leverage Intel-based iGPU via the [intel-gpu-resource-driver](https://github.com/intel/intel-gpu-resource-driver-k8s) DaemonSet for serving-up GPU-based workloads (e.g. Plex) via node resources
+Intel iGPUs are allocated through Dynamic Resource Allocation (DRA) by the [intel-resource-drivers-for-kubernetes](https://github.com/intel/intel-resource-drivers-for-kubernetes) GPU driver. `sharing.maxShares: 4` lets up to four claims share one GPU. Each claim requests `millicores` out of 1000; this limits scheduling only and is not enforced on the GPU.
+
+Workloads do not name a node or a claim. Each pod creates its own claim from a `ResourceClaimTemplate` in the `default` namespace, which lists GPUs in order of preference and falls back to any Intel GPU:
+
+| Template | Share | Preference | Used by |
+|---|---|---|---|
+| `gpu-detect` | 500 | Raptor Lake, N100, any | Frigate |
+| `gpu-transcode` | 250 | Raptor Lake, N100, any | Plex, Silo, silo-transcode, stash |
+
+Pods stay where they are scheduled; they do not move back to a preferred node until restarted. stash is managed outside this repo and uses the same template.
 
 * [intel-gpu-resource-driver/intel-gpu-resource-driver.yaml](intel-gpu-resource-driver/intel-gpu-resource-driver.yaml)
+* [intel-gpu-resource-driver/resourceclaimtemplates.yaml](intel-gpu-resource-driver/resourceclaimtemplates.yaml)
 
 # nfs-scalers
 

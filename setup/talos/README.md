@@ -133,7 +133,7 @@ This is a worker node, bare-metal
 - CPU: Intel N100 (Alder Lake-N, 4 cores, 4 threads)
 - RAM: 16GB
 - Disk: host - 1TB - `/dev/nvme0n1`
-- GPU: Intel UHD Graphics (Gen 12 Xe, 24 EUs, QuickSync Gen 12 with AV1 encode/decode)
+- GPU: Intel UHD Graphics (Gen 12 Xe, 24 EUs, QuickSync Gen 12 with AV1 decode, no AV1 encode)
 
 ### k8s-h
 
@@ -144,6 +144,6 @@ This is a worker node, bare-metal
 - CPU: Intel N100 (Alder Lake-N, 4 cores, 4 threads)
 - RAM: 16GB
 - Disk: host - 1TB - `/dev/nvme0n1`
-- GPU: Intel UHD Graphics (Gen 12 Xe, 24 EUs, QuickSync Gen 12 with AV1 encode/decode)
+- GPU: Intel UHD Graphics (Gen 12 Xe, 24 EUs, QuickSync Gen 12 with AV1 decode, no AV1 encode)
 
 
