@@ -1,0 +1,28 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: frigate-rules
+  namespace: default
+  labels:
+    prometheus: k8s
+    role: alert-rules
+spec:
+  groups:
+    - name: frigate_detection
+      rules:
+        - alert: FrigateSkippingFrames
+          expr: avg_over_time((sum(frigate_skipped_fps))[15m:1m]) > 1
+          for: 5m
+          labels: {severity: warning}
+          annotations:
+            summary: Frigate is skipping detection frames
+            description: Averaged {{ $value | humanize }} skipped frames per second over 15m. Check for transcodes sharing Frigate's GPU and which node Frigate runs on.
+        - alert: FrigateInferenceSlow
+          expr: avg_over_time((max(frigate_detector_inference_speed_seconds))[15m:1m]) > 0.02
+          for: 15m
+          labels: {severity: warning}
+          annotations:
+            summary: Frigate inference is slow
+            description: Inference has averaged {{ $value | humanizeDuration }} over 15m. Frigate may be on a slower GPU or sharing it with transcodes.
