@@ -90,7 +90,7 @@ shutdown-cluster:
 reset-node node:
     command -v topf &>/dev/null || just log fatal "topf not found"
     [[ -f "$SETUP_DIR/talos/secrets.yaml" ]] || just log fatal "secrets.yaml not found"
-    cd "$SETUP_DIR/talos" && topf reset --nodes-filter "^{{ node }}$"
+    cd "$SETUP_DIR/talos" && topf reset --reboot=true --nodes-filter "^{{ node }}$"
 
 [confirm('Reset the Talos cluster ... continue?')]
 [doc('Reset Talos across the whole cluster')]
@@ -98,7 +98,7 @@ reset-node node:
 reset-cluster:
     command -v topf &>/dev/null || just log fatal "topf not found"
     [[ -f "$SETUP_DIR/talos/secrets.yaml" ]] || just log fatal "secrets.yaml not found"
-    cd "$SETUP_DIR/talos" && topf reset
+    cd "$SETUP_DIR/talos" && topf reset --reboot=true
 
 [doc('Generate the kubeconfig for a Talos cluster')]
 [script]

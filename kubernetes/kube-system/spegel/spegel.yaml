@@ -18,6 +18,7 @@ spec:
       appendMirrors: true
       containerdSock: /run/containerd/containerd.sock
       containerdRegistryConfigPath: /etc/cri/conf.d/hosts
+      containerdMirrorAdd: false
     serviceMonitor:
       enabled: true
     resources:
