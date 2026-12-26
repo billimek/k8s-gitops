@@ -10,7 +10,7 @@ spec:
     # renovate: datasource=github-releases depName=siderolabs/talos
     version: v1.15.0
   policy:
-    rebootMode: default
+    rebootMode: powercycle
     waitForVolumeDetach: true
   drain:
     enabled: true
