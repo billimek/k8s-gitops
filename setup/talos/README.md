@@ -39,22 +39,13 @@ This is a worker node that runs via proxmox VM on `nas.home`
 - Disk: VM - 200GB - `/dev/sda`
 - Disk: SSD for ceph - 2TB `/dev/sdb` -
   (`/dev/disk/by-id/wwn-0x5002538c000fc6fd` passthrough from the host)
-- GPU: Intel UHD Graphics 630 (Coffee Lake, Gen 9.5, 24 EUs, QuickSync Gen 9.5) via Intel GVT-g vGPU (mdev)
-  - Because I will probably forget this, the `i915-GVTg_V5_1` mdev device is
-    possible to use only because the BIOS setting for the GPU memory were
-    increased from the default value to the max value.
-  - The benefit of using a 'larger' (smaller suffix number) mdev device is that
-    it has more memory/compute capacity than the smaller mdev devices and will
-    improve transcoding performance. See
-    [here](https://blog.ktz.me/why-i-stopped-using-intel-gvt-g-on-proxmox/) and
-    [here](https://github.com/intel/gvt-linux/wiki/GVTg_Setup_Guide#53-create-vgpu-kvmgt-only)
-    for more information
-  - The Proxmox host runs headless (`i915.disable_display=1`), so the host iGPU
-    reports PCI class `0x0380` (Display controller) and the vGPU inherits it
-    (`0x038080` in the guest). The Intel GPU DRA driver only accepts classes
-    `0x030000` and `0x038000`, so the vGPU is ignored ("No supported devices
-    detected", empty ResourceSlice). The `args` line below overrides the class
-    to `0x030000` (VGA). Without it the node publishes no GPU device.
+- GPU: Intel UHD Graphics 630 (Coffee Lake, Gen 9.5, 24 EUs, QuickSync Gen 9.5),
+  the whole iGPU passed through with `vfio-pci`
+  - The host binds the iGPU with the kernel arguments
+    `intel_iommu=on iommu=pt vfio-pci.ids=8086:3e92`, so `nas.home` cannot use it.
+  - The iGPU reports PCI class `0x0380` (Display controller) on the host and the
+    guest inherits it. The Intel GPU DRA driver only accepts classes `0x030000`
+    and `0x038000`; the `args` line below overrides the class to `0x030000` (VGA).
   - Verify in the guest: `talosctl -n 10.0.7.51 read /sys/bus/pci/devices/0000:01:00.0/class`
     prints `0x030000`, and the `gpu.intel.com` ResourceSlice for `k8s-a` lists
     device `0000-01-00-0-0x3e92`. The `01:00.0` address is the PCIe root port
@@ -78,7 +69,7 @@ sudo qm create 502 \
   --efidisk0 "ssdtank-proxmox:1,efitype=4m" \
   --scsi0 "ssdtank-proxmox:200,backup=0,iothread=1,ssd=1,discard=on" \
   --ide2 tank-proxmox:iso/metal-amd64.iso,media=cdrom \
-  --hostpci0 "0000:00:02.0,mdev=i915-GVTg_V5_1,pcie=1" \
+  --hostpci0 "0000:00:02.0,pcie=1" \
   --args "-set device.hostpci0.x-pci-class-code=0x030000" \
   --scsi1 "/dev/disk/by-id/wwn-0x5002538c000fc6fd,backup=0,iothread=1,ssd=1,discard=on"
 ```
