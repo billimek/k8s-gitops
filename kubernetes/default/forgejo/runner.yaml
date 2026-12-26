@@ -81,7 +81,7 @@ spec:
           podspec-default.yaml: |-
             containers:
               - name: main
-                image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:67fe81658d2219afab79b4948e2dc195bdb7f6736019882906f7cb85fd400fc4
+                image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:d21c546f75b0b4acb51969562d93c2d5dfdab5db74eca05e24e0f0c7b875c657
                 imagePullPolicy: IfNotPresent
                 resources:
                   requests:
