@@ -92,7 +92,7 @@ spec:
           csi:
             keyRotationPolicy: KeyGeneration
             keyGeneration: 2
-            keepPriorKeyCountMax: 1 # mounted volumes use the prior key until remounted
+            keepPriorKeyCountMax: 0
             keyType: aes256k
       network:
         provider: host
