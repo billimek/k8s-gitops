@@ -70,7 +70,7 @@ spec:
     # initdb: {}
     # use this to recover a net-new cluster from a backup
     recovery:
-      source: postgres-v17
+      source: postgres-backup
 
   plugins:
     - name: barman-cloud.cloudnative-pg.io
@@ -81,9 +81,9 @@ spec:
 
   # Note: externalClusters is needed when recovering from an existing cnpg cluster
   externalClusters:
-    - name: postgres-v17
+    - name: postgres-backup
       plugin:
         name: barman-cloud.cloudnative-pg.io
         parameters:
           barmanObjectName: postgres
-          serverName: postgres-v17
+          serverName: postgres

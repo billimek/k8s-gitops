@@ -46,6 +46,15 @@
       depNameTemplate: "sladkoff/minecraft-prometheus-exporter",
       versioningTemplate: "semver",
       extractVersionTemplate: "^v?(?<version>.*)$",
+    },
+    {
+      customType: "regex",
+      description: "Process CloudNativePG Cluster operand and extension images",
+      managerFilePatterns: ["/(^|/)kubernetes/.+\\.ya?ml$/"],
+      matchStrings: [
+        "(?:imageName|reference): (?<depName>ghcr\\.io/cloudnative-pg/[^:\\s]+):(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]{64})",
+      ],
+      datasourceTemplate: "docker",
     }
   ],
 }
