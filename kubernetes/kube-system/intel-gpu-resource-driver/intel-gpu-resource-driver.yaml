@@ -19,5 +19,7 @@ spec:
       dynamicPath: /run/cdi
     kubeletPlugin:
       privileged: true
+      sharing:
+        maxShares: 4
       healthMonitoring:
         enabled: false
