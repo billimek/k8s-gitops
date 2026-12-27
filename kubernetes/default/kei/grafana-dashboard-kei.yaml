@@ -469,11 +469,6 @@ data:
               "expr": "sum(rate(kei_sync_exif_failures_total[5m]))",
               "legendFormat": "EXIF failures",
               "refId": "A"
-            },
-            {
-              "expr": "sum(rate(kei_db_summary_read_failures_total[5m]))",
-              "legendFormat": "DB summary read failures",
-              "refId": "D"
             }
           ],
           "title": "Error Rate (5m)",

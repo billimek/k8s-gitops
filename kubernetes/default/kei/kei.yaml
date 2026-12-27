@@ -136,8 +136,7 @@ spec:
                 enabled: true
                 custom: true
                 spec:
-                  httpGet:
-                    path: /healthz
+                  tcpSocket:
                     port: 9090
                   periodSeconds: 10
                   failureThreshold: 30
