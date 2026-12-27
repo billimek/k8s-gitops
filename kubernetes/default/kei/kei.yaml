@@ -64,9 +64,9 @@ spec:
             case "$KEI_EVENT" in
               sync_started) exit 0 ;;
               sync_complete)
-                # alert after 6 consecutive cycles with owed/failed/needs_you copies, then once per 24; indexing alone is ignored
+                # alert after 6 consecutive cycles with owed/failed/needs_you copies or skipped_records, then once per 24; indexing alone is ignored
                 COUNT_FILE="$NOTIFY_DIR/incomplete_cycles"
-                if [ "$KEI_BACKUP" = "incomplete" ] && echo "$KEI_BACKUP_REASONS" | grep -Eq 'owed|failed|needs_you'; then
+                if [ "$KEI_BACKUP" = "incomplete" ] && echo "$KEI_BACKUP_REASONS" | grep -Eq 'owed|failed|needs_you|skipped_records'; then
                   COUNT=$(( $(cat "$COUNT_FILE" 2>/dev/null || echo 0) + 1 ))
                   echo "$COUNT" > "$COUNT_FILE"
                   if [ "$COUNT" -ge 6 ] && [ $(( (COUNT - 6) % 24 )) -eq 0 ]; then
@@ -122,7 +122,7 @@ spec:
           app:
             image:
               repository: ghcr.io/rhoopr/kei
-              tag: 0.30.2@sha256:0ba1b92ab745e6c67eb285714a0f874d9ca8f6a5cc1ce7f37ef9e8b9e1568fd8
+              tag: 0.31.0@sha256:6cfdcec9c0c0fe9528d0cf6051a3050d061763955d3deab88165877abd83bde7
             args:
               - service
               - run
@@ -136,8 +136,7 @@ spec:
                 enabled: true
                 custom: true
                 spec:
-                  httpGet:
-                    path: /healthz
+                  tcpSocket:
                     port: 9090
                   periodSeconds: 10
                   failureThreshold: 30
