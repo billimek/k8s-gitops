@@ -11,8 +11,8 @@ spec:
     spec:
       url: oci://ghcr.io/home-operations/charts/kopiur
       ref:
-        tag: 0.11.6
-        digest: sha256:1d32a4e79cb64912fe6e3694e7c5ecf9ed75df46370defab325c4180e360f1ee
+        tag: 0.11.7
+        digest: sha256:7a7439467c9a58560e64a10195b0b8c05ccfcc8c6808680922fa0a3a27807c89
   interval: 1h
   # The 8 CRDs ship in the chart's crds/ directory, which `helm upgrade` never
   # touches by default. CreateReplace makes Flux apply CRD schema changes on
