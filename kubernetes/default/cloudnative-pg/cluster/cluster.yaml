@@ -12,7 +12,7 @@ spec:
   # using only 1 replica: very difficult to drain the node where postgres is running
   # using more than 1 replica: write amplification issues when leveraging replicated storage (e.g. ceph)
   instances: 2
-  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-202612210809-standard-trixie@sha256:098d55e73d851849dc7eb0cc4d7f2c93c33c57696bcccccedbde746641e21b54
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-202612280809-standard-trixie@sha256:2c01920338218c98ca3187ab7a7af35e2398dce8cfda934c37defffbb602843c
   primaryUpdateStrategy: unsupervised
   primaryUpdateMethod: switchover  # promote replica on updates/drains so node drains don't stall
   storage:
