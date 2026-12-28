@@ -11,7 +11,7 @@ spec:
     spec:
       url: oci://ghcr.io/home-operations/charts/tuppr
       ref:
-        tag: 0.5.16
+        tag: 0.5.18
   interval: 30m
   values:
     replicaCount: 1
