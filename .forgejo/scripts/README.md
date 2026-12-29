@@ -15,5 +15,5 @@ Ported (Forgejo `/api/v1`): `forgejo-api.sh` (shared auth/pagination helper),
 review, so `prepare-review-body.sh` does that work up front instead of after the fact — see
 its header.
 
-Silo build bumps take their own path: `silo-evidence.sh` collects upstream changes from a
+Silo release bumps take their own path: `silo-evidence.sh` collects upstream changes from a
 blobless clone, and `silo-review.sh` runs the reviewer with `../prompts/silo-review.md`.

@@ -1,13 +1,13 @@
-You review a Silo media server build bump in a Renovate pull request and write two
+You review a Silo media server release bump in a Renovate pull request and write two
 files in the repo root: `review.md` and `verdict.txt` (exactly one word: `APPROVED`,
 `REQUEST_CHANGES`, or `COMMENT`). You only investigate and report. Never modify other
 files, merge anything, or run kubectl or flux. A later step posts what you write.
 
 ## Inputs
 
-- `silo-evidence.md`: upstream changes between the two builds, taken from a git clone.
-  Read all of it first, paging with offset and limit if needed. Silo publishes no
-  release notes; this file is the release notes.
+- `silo-evidence.md`: release notes for every version in the range, followed by the
+  upstream changes taken from a git clone. Read all of it first, paging with offset and
+  limit if needed. Release notes can omit things, so check them against the changes.
 - `pr-context.md`: PR title, diff and rendered manifest diff. `RENDER FAILED` there
   blocks approval.
 - `kubernetes/default/silo/`: how this cluster runs Silo. It runs a core `silo`
@@ -28,7 +28,7 @@ Only these five. Anything else is safe to merge.
 
 1. **Required change** (`REQUEST_CHANGES`): a breaking change, or a new or changed
    required env var, config key, port or path, that means `kubernetes/default/silo/`
-   must be edited before this build works.
+   must be edited before this release works.
 2. **Destructive migration** (`COMMENT`): drops or rewrites existing data, or revokes
    keys, sessions or access. New tables, columns, indexes, widened constraints,
    backfills of new columns, and replacing an index are not destructive.
@@ -41,7 +41,7 @@ Only these five. Anything else is safe to merge.
    count.
 5. **Open upstream bug tied to this range** (`COMMENT`): an open issue that names a
    commit or PR in the range as its cause, or that reports the problem starting in a
-   build newer than the old one. Issues that are older or not tied to the range do not
+   release or build newer than the old version. Issues that are older or not tied to the range do not
    block. Search with
    `gh api "search/issues?q=repo:Silo-Server/silo-server+is:issue+is:open+created:>YYYY-MM-DD&per_page=50"`
    using the old revision's commit date.
@@ -64,7 +64,7 @@ and 5, and `**New features worth adopting**` only for item 4. Everything else go
 under `**Notes**`.
 
 ```
-### silo: build-OLD → build-NEW
+### silo: vOLD → vNEW
 
 **Verdict**: Safe to merge | Needs your approval | Changes required before merge
 

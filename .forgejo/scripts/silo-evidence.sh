@@ -1,17 +1,18 @@
 #!/usr/bin/env bash
-# Write upstream evidence for a silo build bump to stdout, and leave a blobless
+# Write upstream evidence for a silo release bump to stdout, and leave a blobless
 # clone of the upstream repo behind for follow-up reads.
 #
-# Usage: silo-evidence.sh OLD_BUILD NEW_BUILD
+# Usage: silo-evidence.sh OLD_VERSION NEW_VERSION
 #
 # Optional env:
 #   SILO_CLONE_DIR - clone location (default: silo-upstream.git)
+#   GH_TOKEN       - github.com token for reading release notes
 
 set -euo pipefail
 export LC_ALL=C
 
-old_build="${1:?old build required}"
-new_build="${2:?new build required}"
+old_version="${1:?old version required}"
+new_version="${2:?new version required}"
 clone="${SILO_CLONE_DIR:-silo-upstream.git}"
 image="silo-server/silo-server"
 upstream="https://github.com/Silo-Server/silo-server"
@@ -27,13 +28,13 @@ registry() {
 
 revision_of() {
   local manifest config
-  manifest="$(registry "manifests/build-$1" | jq -r '[.manifests[] | select(.platform.architecture=="amd64")][0].digest')"
+  manifest="$(registry "manifests/$1" | jq -r '[.manifests[] | select(.platform.architecture=="amd64")][0].digest')"
   config="$(registry "manifests/${manifest}" | jq -r .config.digest)"
   registry "blobs/${config}" | jq -er '.config.Labels["org.opencontainers.image.revision"]'
 }
 
-old="$(revision_of "$old_build")"
-new="$(revision_of "$new_build")"
+old="$(revision_of "$old_version")"
+new="$(revision_of "$new_version")"
 
 [[ -d "$clone" ]] || git clone --quiet --bare --filter=blob:none "${upstream}.git" "$clone"
 g() { git --git-dir="$clone" "$@"; }
@@ -71,14 +72,35 @@ fenced_diff() {
   echo '```'
 }
 
+# Bodies of every release after old_version up to and including new_version.
+release_notes() {
+  curl -fsSL ${GH_TOKEN:+-H "Authorization: Bearer $GH_TOKEN"} \
+    "https://api.github.com/repos/${image}/releases?per_page=100" \
+    | jq -r --arg old "$old_version" --arg new "$new_version" '
+        def ver: ltrimstr("v") | split(".") | map(tonumber);
+        [.[] | select(.draft | not) | select(.tag_name | test("^v[0-9]+[.][0-9]+[.][0-9]+$"))
+             | select((.tag_name | ver) > ($old | ver) and (.tag_name | ver) <= ($new | ver))]
+        | sort_by(.tag_name | ver)[]
+        | "### \(.tag_name)\n\n\(.body // "")\n"'
+}
+
 migration_paths=(migrations 'internal/database/*migrat*.go' ':!*_test.go')
 
-echo "# Silo upstream evidence: build-${old_build} -> build-${new_build}"
+echo "# Silo upstream evidence: v${old_version} -> v${new_version}"
 echo
 echo "Revisions: ${old} -> ${new}"
 echo "Compare: ${upstream}/compare/${old}...${new}"
 echo "Commits: $(g rev-list --count "${old}..${new}")"
 g merge-base --is-ancestor "$old" "$new" || echo "WARNING: the old revision is not an ancestor of the new one."
+
+echo
+echo "## Release notes"
+echo
+if notes="$(release_notes)"; then
+  printf '%s' "$notes" | capped
+else
+  echo "(could not be fetched)"
+fi
 
 echo
 echo "## Breaking-change commits"

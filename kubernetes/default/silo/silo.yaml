@@ -53,7 +53,7 @@ spec:
           app:
             image: &image
               repository: ghcr.io/silo-server/silo-server
-              tag: build-4006@sha256:bb493e4bc0cbead257898e0a53b5ef0eb4b27b6143895e58c7fe62fc4ce090ff
+              tag: 0.24.0@sha256:e71b812e97f5cea227841afe4398e812b8e3a330486ce44e4ce0efcd67fc82d8
             command: &command
               - silo
             env: &env

@@ -120,8 +120,9 @@ jobs:
           FORGEJO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MUST_CHECK_FILE: ${{ steps.model_tier.outputs.must_check_file }}
           PROFILE: ${{ steps.model_tier.outputs.profile }}
-          OLD_BUILD: ${{ steps.model_tier.outputs.old_build }}
-          NEW_BUILD: ${{ steps.model_tier.outputs.new_build }}
+          OLD_VERSION: ${{ steps.model_tier.outputs.old_version }}
+          NEW_VERSION: ${{ steps.model_tier.outputs.new_version }}
+          GH_TOKEN: ${{ secrets.GH_COM_TOKEN }}
         run: |
           source .forgejo/scripts/forgejo-api.sh
           {
@@ -134,7 +135,7 @@ jobs:
           } > pr-context.md
           bash .forgejo/scripts/append-platform-versions.sh
           if [[ "$PROFILE" == "silo" ]]; then
-            if ! bash .forgejo/scripts/silo-evidence.sh "$OLD_BUILD" "$NEW_BUILD" > silo-evidence.md; then
+            if ! bash .forgejo/scripts/silo-evidence.sh "$OLD_VERSION" "$NEW_VERSION" > silo-evidence.md; then
               echo "Upstream evidence could not be collected; see the job log." > silo-evidence.md
             fi
           fi

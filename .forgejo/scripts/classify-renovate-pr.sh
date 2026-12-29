@@ -114,19 +114,14 @@ if echo "$title" | grep -qi 'group'; then
   keywords+=("group")
 fi
 
-# A silo build bump has its own evidence collector and prompt.
+# A silo release bump has its own evidence collector and prompt.
 profile=default
-old_build=""
-new_build=""
-if [[ "$changed_paths" == "kubernetes/default/silo/silo.yaml" ]]; then
-  old_build="$(grep -oE '^-[[:space:]]+tag: build-[0-9]+' "$DIFF_FILE" | grep -oE '[0-9]+$' | head -1 || true)"
-  new_build="$(grep -oE '^\+[[:space:]]+tag: build-[0-9]+' "$DIFF_FILE" | grep -oE '[0-9]+$' | head -1 || true)"
-  if [[ -n "$old_build" && -n "$new_build" ]]; then
-    profile=silo
-    model=sonnet; depth=full; max_turns=30
-    checks=()
-    keywords=()
-  fi
+if [[ "$title" == *ghcr.io/silo-server/silo-server* && "$changed_paths" == "kubernetes/default/silo/silo.yaml" \
+      && -n "$from_ver" && -n "$to_ver" ]]; then
+  profile=silo
+  model=sonnet; depth=full; max_turns=30
+  checks=()
+  keywords=()
 fi
 
 {
@@ -134,8 +129,8 @@ fi
   echo "depth=$depth"
   echo "max_turns=$max_turns"
   echo "profile=$profile"
-  echo "old_build=$old_build"
-  echo "new_build=$new_build"
+  echo "old_version=$from_ver"
+  echo "new_version=$to_ver"
 } >> "$GITHUB_OUTPUT"
 
 {
