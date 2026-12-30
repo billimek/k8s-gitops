@@ -12,7 +12,6 @@ spec:
       url: oci://ghcr.io/victoriametrics/helm-charts/victoria-logs-collector
       ref:
         tag: 0.3.12
-        digest: f40cd9b24f3de3997eae63a3f412b52a5d84fddb648f03b51a0898c31cf927b3
   interval: 1h
   values:
     fullnameOverride: victoria-logs-collector
