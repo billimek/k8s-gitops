@@ -1,5 +1,13 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  customDatasources: {
+    // the built-in helm datasource returns a chart archive digest, which is not valid for an OCI ref
+    "victoria-logs": {
+      defaultRegistryUrlTemplate: "https://victoriametrics.github.io/helm-charts/index.yaml",
+      format: "yaml",
+      transformTemplates: ['{"releases": entries.`{{packageName}}`.{"version": version, "releaseTimestamp": created}}'],
+    },
+  },
   packageRules: [
     {
       description: "Override Helmfile Dependency Name",
@@ -18,9 +26,8 @@
       matchDatasources: ["docker"],
       matchPackageNames: ["/victoriametrics\\/helm-charts\\/victoria-logs/"],
       // the Helm index publishes release timestamps, the OCI registry does not
-      overrideDatasource: "helm",
+      overrideDatasource: "custom.victoria-logs",
       overridePackageName: "{{{replace 'ghcr.io/victoriametrics/helm-charts/' '' packageName}}}",
-      registryUrls: ["https://victoriametrics.github.io/helm-charts/"],
       minimumReleaseAge: "3 days",
     },
     {

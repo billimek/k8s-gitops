@@ -3,7 +3,7 @@
   packageRules: [
     {
       description: "Auto-merge patch releases once the Claude review approves - daily",
-      matchDatasources: ["docker", "helm"],
+      matchDatasources: ["docker", "helm", "custom.victoria-logs"],
       automerge: true,
       automergeType: "pr",
       ignoreTests: false,
