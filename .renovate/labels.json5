@@ -22,7 +22,7 @@
       addLabels: ["renovate/container"],
     },
     {
-      matchDatasources: ["helm"],
+      matchDatasources: ["helm", "custom.victoria-logs"],
       addLabels: ["renovate/helm"],
     },
     {
