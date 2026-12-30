@@ -32,7 +32,7 @@ spec:
           app:
             image:
               repository: itzg/mc-router
-              tag: 1.58.10@sha256:a337437f92718ec91e2707ca91182135500b17de0b125751e647957df57845ca
+              tag: 1.59.1@sha256:7fa34e497a7e48a6fd5ca4e85779997491a5cfddafcc9e751362b61c9977b0ba
             args:
               - --in-kube-cluster
               - --auto-scale-up
