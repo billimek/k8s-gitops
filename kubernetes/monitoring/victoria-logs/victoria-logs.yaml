@@ -11,7 +11,8 @@ spec:
     spec:
       url: oci://ghcr.io/victoriametrics/helm-charts/victoria-logs-single
       ref:
-        tag: 0.13.15
+        tag: 0.13.16
+        digest: ce4d1396e7d14216d3a39f25ca1d2f921664d4362ca741b591e0e0ccec6ee6c9
   interval: 1h
   install:
     createNamespace: true
