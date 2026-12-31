@@ -122,7 +122,7 @@ spec:
           app:
             image:
               repository: ghcr.io/rhoopr/kei
-              tag: 0.31.0@sha256:6cfdcec9c0c0fe9528d0cf6051a3050d061763955d3deab88165877abd83bde7
+              tag: 0.31.1@sha256:b0a5d447a4e859c91fcde129de2ce4b4c9f68a9b418fc6967cd77004e8e76c37
             args:
               - service
               - run
