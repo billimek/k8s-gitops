@@ -22,13 +22,13 @@ spec:
             type: PathPrefix
             value: /
       backendRefs:
-        - name: forgejo-http
-          port: 3000
+        - name: forgejo-anubis
+          port: 8923
     - name: expensive
       matches:
         - path:
             type: RegularExpression
             value: ^/[^/]+/[^/]+/(src|blame|raw|commits?|compare|find|activity)(/.*)?$
       backendRefs:
-        - name: forgejo-http
-          port: 3000
+        - name: forgejo-anubis
+          port: 8923
