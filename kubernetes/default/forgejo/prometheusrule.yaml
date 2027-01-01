@@ -19,9 +19,9 @@ spec:
             severity: critical
         - alert: ForgejoHighLatency
           annotations:
-            description: p95 request latency on the internal route has been above 1s for 15 minutes. SQLite write contention is a likely cause under concurrent Actions/webhook load.
+            description: p95 request latency across the internal and public routes has been above 1s for 15 minutes. SQLite write contention is a likely cause under concurrent Actions/webhook load.
             summary: Forgejo request latency is elevated.
-          expr: histogram_quantile(0.95, sum by (le) (rate(envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name="httproute/default/forgejo/rule/0"}[10m]))) > 1000
+          expr: histogram_quantile(0.95, sum by (le) (rate(envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name=~"httproute/default/forgejo(-public)?/rule/.*"}[10m]))) > 1000
           for: 15m
           labels:
             severity: warning
@@ -37,7 +37,7 @@ spec:
           annotations:
             description: Over half of requests to the public route have returned 4xx/5xx for 15 minutes, with at least 0.2 req/s of sustained traffic.
             summary: Forgejo public route error rate is elevated.
-          expr: sum(rate(envoy_cluster_upstream_rq_xx{envoy_cluster_name="httproute/default/forgejo-public/rule/0"}[10m])) > 0.2 and sum(rate(envoy_cluster_upstream_rq_xx{envoy_cluster_name="httproute/default/forgejo-public/rule/0", envoy_response_code_class=~"4|5"}[10m])) / sum(rate(envoy_cluster_upstream_rq_xx{envoy_cluster_name="httproute/default/forgejo-public/rule/0"}[10m])) > 0.5
+          expr: sum(rate(envoy_cluster_upstream_rq_xx{envoy_cluster_name=~"httproute/default/forgejo-public/rule/.*"}[10m])) > 0.2 and sum(rate(envoy_cluster_upstream_rq_xx{envoy_cluster_name=~"httproute/default/forgejo-public/rule/.*", envoy_response_code_class=~"4|5"}[10m])) / sum(rate(envoy_cluster_upstream_rq_xx{envoy_cluster_name=~"httproute/default/forgejo-public/rule/.*"}[10m])) > 0.5
           for: 15m
           labels:
             severity: warning
