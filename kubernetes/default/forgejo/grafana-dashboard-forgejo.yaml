@@ -70,7 +70,7 @@ data:
           "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
           "fieldConfig": { "defaults": { "unit": "reqps" }, "overrides": [] },
           "targets": [
-            { "expr": "sum by (envoy_cluster_name, envoy_response_code_class) (rate(envoy_cluster_upstream_rq_xx{envoy_cluster_name=~\"httproute/default/forgejo(-public)?/rule/0\"}[5m]))", "legendFormat": "{{envoy_cluster_name}} {{envoy_response_code_class}}xx" }
+            { "expr": "sum by (envoy_cluster_name, envoy_response_code_class) (rate(envoy_cluster_upstream_rq_xx{envoy_cluster_name=~\"httproute/default/forgejo(-public)?/rule/.*\"}[5m]))", "legendFormat": "{{envoy_cluster_name}} {{envoy_response_code_class}}xx" }
           ]
         },
         {
@@ -79,8 +79,8 @@ data:
           "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
           "fieldConfig": { "defaults": { "unit": "ms" }, "overrides": [] },
           "targets": [
-            { "expr": "histogram_quantile(0.5, sum by (le, envoy_cluster_name) (rate(envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name=~\"httproute/default/forgejo(-public)?/rule/0\"}[5m])))", "legendFormat": "{{envoy_cluster_name}} p50" },
-            { "expr": "histogram_quantile(0.95, sum by (le, envoy_cluster_name) (rate(envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name=~\"httproute/default/forgejo(-public)?/rule/0\"}[5m])))", "legendFormat": "{{envoy_cluster_name}} p95" }
+            { "expr": "histogram_quantile(0.5, sum by (le, envoy_cluster_name) (rate(envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name=~\"httproute/default/forgejo(-public)?/rule/.*\"}[5m])))", "legendFormat": "{{envoy_cluster_name}} p50" },
+            { "expr": "histogram_quantile(0.95, sum by (le, envoy_cluster_name) (rate(envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name=~\"httproute/default/forgejo(-public)?/rule/.*\"}[5m])))", "legendFormat": "{{envoy_cluster_name}} p95" }
           ]
         },
 
@@ -91,7 +91,7 @@ data:
           "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
           "fieldConfig": { "defaults": { "unit": "reqps" }, "overrides": [] },
           "targets": [
-            { "expr": "sum by (envoy_response_code_class) (rate(envoy_cluster_upstream_rq_xx{envoy_cluster_name=\"httproute/default/forgejo-public/rule/0\", envoy_response_code_class=~\"4|5\"}[5m]))", "legendFormat": "{{envoy_response_code_class}}xx" }
+            { "expr": "sum by (envoy_response_code_class) (rate(envoy_cluster_upstream_rq_xx{envoy_cluster_name=~\"httproute/default/forgejo-public/rule/.*\", envoy_response_code_class=~\"4|5\"}[5m]))", "legendFormat": "{{envoy_response_code_class}}xx" }
           ]
         },
         {
@@ -101,7 +101,7 @@ data:
           "fieldConfig": { "defaults": { "unit": "reqps" }, "overrides": [] },
           "description": "Sudden sustained jumps relative to normal baseline usage are worth investigating for scraping/credential-stuffing activity.",
           "targets": [
-            { "expr": "sum(rate(envoy_cluster_upstream_rq_xx{envoy_cluster_name=\"httproute/default/forgejo-public/rule/0\"}[5m]))", "legendFormat": "req/s" }
+            { "expr": "sum(rate(envoy_cluster_upstream_rq_xx{envoy_cluster_name=~\"httproute/default/forgejo-public/rule/.*\"}[5m]))", "legendFormat": "req/s" }
           ]
         },
 
@@ -113,7 +113,7 @@ data:
           "datasource": { "type": "victoriametrics-logs-datasource", "uid": "${DS_VICTORIALOGS}" },
           "options": { "displayMode": "gradient", "orientation": "horizontal", "reduceOptions": { "calcs": ["lastNotNull"] } },
           "targets": [
-            { "expr": "route_name:=\"httproute/default/forgejo-public/rule/0/match/0/git_eviljungle_com\" | stats by (`user-agent`) count() as requests | sort by (requests) desc | limit 20", "queryType": "stats", "legendFormat": "{{user-agent}}", "refId": "A" }
+            { "expr": "route_name:~\"httproute/default/forgejo-public/rule/\" | stats by (`user-agent`) count() as requests | sort by (requests) desc | limit 20", "queryType": "stats", "legendFormat": "{{user-agent}}", "refId": "A" }
           ]
         },
         {
@@ -123,7 +123,7 @@ data:
           "datasource": { "type": "victoriametrics-logs-datasource", "uid": "${DS_VICTORIALOGS}" },
           "options": { "displayMode": "gradient", "orientation": "horizontal", "reduceOptions": { "calcs": ["lastNotNull"] } },
           "targets": [
-            { "expr": "route_name:=\"httproute/default/forgejo-public/rule/0/match/0/git_eviljungle_com\" | stats by (`x-forwarded-for`) count() as requests | sort by (requests) desc | limit 20", "queryType": "stats", "legendFormat": "{{x-forwarded-for}}", "refId": "A" }
+            { "expr": "route_name:~\"httproute/default/forgejo-public/rule/\" | stats by (`x-forwarded-for`) count() as requests | sort by (requests) desc | limit 20", "queryType": "stats", "legendFormat": "{{x-forwarded-for}}", "refId": "A" }
           ]
         },
         {
@@ -133,7 +133,7 @@ data:
           "datasource": { "type": "victoriametrics-logs-datasource", "uid": "${DS_VICTORIALOGS}" },
           "options": { "displayMode": "gradient", "orientation": "horizontal", "reduceOptions": { "calcs": ["lastNotNull"] } },
           "targets": [
-            { "expr": "route_name:=\"httproute/default/forgejo-public/rule/0/match/0/git_eviljungle_com\" response_code:>=400 | stats by (`x-envoy-origin-path`, response_code) count() as hits | sort by (hits) desc | limit 20", "queryType": "stats", "legendFormat": "{{x-envoy-origin-path}} ({{response_code}})", "refId": "A" }
+            { "expr": "route_name:~\"httproute/default/forgejo-public/rule/\" response_code:>=400 | stats by (`x-envoy-origin-path`, response_code) count() as hits | sort by (hits) desc | limit 20", "queryType": "stats", "legendFormat": "{{x-envoy-origin-path}} ({{response_code}})", "refId": "A" }
           ]
         },
 
