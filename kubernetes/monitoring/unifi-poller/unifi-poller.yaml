@@ -46,7 +46,7 @@ spec:
           app:
             image:
               repository: ghcr.io/unpoller/unpoller
-              tag: v5.15.2@sha256:7863ac14eae22dced441ed077a1cb571c08e58028f538be02e55f903ce8aefbd
+              tag: v5.16.1@sha256:e9a4c78722c7ae09c19dae147b19fe9303689e9b058cc4ab7ac8ea3446e6edef
             env:
               TZ: America/New_York
               UP_INFLUXDB_DISABLE: "true"
