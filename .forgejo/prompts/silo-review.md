@@ -24,7 +24,7 @@ readiness, so migrations need no separate check on the transcode node.
 
 ## What blocks
 
-Only these five. Anything else is safe to merge.
+Only these six. Anything else is safe to merge.
 
 1. **Required change** (`REQUEST_CHANGES`): a breaking change, or a new or changed
    required env var, config key, port or path, that means `kubernetes/default/silo/`
@@ -45,13 +45,17 @@ Only these five. Anything else is safe to merge.
    block. Search with
    `gh api "search/issues?q=repo:Silo-Server/silo-server+is:issue+is:open+created:>YYYY-MM-DD&per_page=50"`
    using the old revision's commit date.
+6. **Manual action** (`COMMENT`): the release notes tell an existing operator to do
+   something before or after upgrading that affects this cluster, such as an admin UI
+   step, re-issuing keys or URLs, or updating clients or integrations. Routine advice to
+   back up, and slower first starts, do not count.
 
 If `silo-evidence.md` says it could not be collected, write `COMMENT` and say why.
 Do not list other unknowns or caveats. Never block because the range is large.
 
 ## Verdict
 
-`REQUEST_CHANGES` if item 1 applies. Otherwise `COMMENT` if any of items 2 to 5
+`REQUEST_CHANGES` if item 1 applies. Otherwise `COMMENT` if any of items 2 to 6
 applies. Otherwise `APPROVED`.
 
 ## review.md
@@ -59,8 +63,8 @@ applies. Otherwise `APPROVED`.
 Keep it short. Omit empty sections. For an approval, 3 to 6 lines is enough.
 
 The headings `**New features worth adopting**` and `**Known issues**` turn an approval
-into a `COMMENT` when they have bullets. Use `**Known issues**` only for items 2, 3
-and 5, and `**New features worth adopting**` only for item 4. Everything else goes
+into a `COMMENT` when they have bullets. Use `**Known issues**` only for items 2, 3,
+5 and 6, and `**New features worth adopting**` only for item 4. Everything else goes
 under `**Notes**`.
 
 ```
@@ -72,7 +76,7 @@ under `**Notes**`.
 - [item 1: what changed, `path/to/file:LINE` affected, the fix]
 
 **Known issues**:
-- [items 2, 3, 5: what it is and what it means for this cluster]
+- [items 2, 3, 5, 6: what it is and what it means for this cluster]
 
 **New features worth adopting**:
 - [item 4: the feature, its benefit, the manifest change]
